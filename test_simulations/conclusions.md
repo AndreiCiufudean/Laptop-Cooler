@@ -42,12 +42,56 @@ Files: [airflow/](airflow/). Method: 3D CFD (OpenFOAM) of the real duct volumes.
   rises there. The rear part of the opening mostly swirls. With a stand-in for the laptop's vent
   grille on top, this improves: 80 % of the air then uses 28 % of the opening, at almost no cost
   in fan pressure.
-- **Air separates beside the vanes.** Halfway down, up to 41 % of a passage flows backwards. The
+- **Air separates beside the vanes.** Halfway down, up to 45 % of a passage flows backwards. The
   passages widen at 5 to 17°, so the average is close to your 11° target but the worst are above it.
-- **The outer left passage carries only 9 % of its duct's air.** An even split would be 17 %.
+- **The air splits unevenly between the passages.** The weakest one gets 4 to 12 % of its duct's air,
+  where an even split would be 17 %. Which one that is depends on how the air leaves the fan. See below.
 - **If a fan dies**, its duct loses half of its flow.
 
 ![Air speed in the ducts and at the outlets](airflow/results/duct_flow.png)
+
+### Re-run with a realistic fan outlet
+
+The first runs blew air straight and evenly into each duct. A real 5015 blows harder along the outer
+wall of its spiral, swirls, and can lean to one side. Ten more runs at 9 V included this, with the air
+leaning 15° either way or not at all. The fan pockets show that all four fans sit the same way round,
+so the side of the outer wall is known.
+
+| | Even inlet | Realistic inlet, all leans | Verdict |
+|---|---|---|---|
+| Opening used by 80 % of the air | 12 % | 11 to 12 % | Same |
+| Opening that flows backwards | 58 to 60 % | 57 to 59 % | Same |
+| Air delivered per duct | 2.13 L/s | −0.2 to +2.7 % | Same |
+| Outlet with a stand-in vent grille on top | 28 % | 28 % | Same |
+| Backward flow without vanes (left duct) | 64 % | 65 % | Same |
+| Share of the outer left passage | 9 % | 4 to 24 % | **Changes** |
+| Weakest passage, left duct | Outermost, 9 % | Outermost or innermost, 4 to 8 % | **Changes** |
+| Weakest passage, right duct | Innermost, 11 % | Innermost or outermost, 4 to 12 % | **Changes** |
+| Worst backward flow in a passage, left duct | 41 % | 33 to 45 % | Similar |
+
+Innermost means nearest the middle of the cooler.
+
+![Share of the air in each passage](airflow/results/blower_inlet_split.png)
+
+**What this means for the vanes**
+
+- **Do not move the vanes to feed the weak outer left passage.** That result came from the even inlet.
+  With a different lean, the same passage is one of the strongest.
+- **The front ends of the vanes, near the fans, set the split.** Their position and angle should wait
+  until you know which way the air leans. Hold a thin strip of paper at each fan's outlet to see it.
+- **Backward flow stays in the same places**: the left duct's two outer passages and its innermost
+  one, and all but the two middle passages on the right. Making those widen more gently is a safe
+  change with any lean.
+- **Vanes will not fix the outlet.** The air rushes to the front edge of the hexagon in every run, so
+  that needs a change at the outlet itself.
+
+**Other tests were not repeated.** Of these, only the heat test uses the duct flow, and that changed by
+less than 3 %. The heat test already allows for a fan 20 % stronger or weaker.
+
+The strength of the uneven flow is an estimate. Published work on a
+[similar small blower](https://doi.org/10.3390/en16237864) and on
+[the jet from one](https://pubs.aip.org/aip/pof/article-abstract/33/6/065126/1065719/Particle-image-velocimetry-and-constant) describes a C-shaped fast zone, swirl and a
+slanted jet, but gave no numbers that could be used here.
 
 ### One thing to check on the laptop
 
@@ -155,8 +199,9 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 3. **Strengthen the front covers.** At 4 mm the stress falls to about 40 %, which would raise the
    0.9 safety factor to about 2.3. The compartment has room for the extra thickness underneath. Printing
    them flat, or adding a post or rib near the open edge, also helps.
-4. **Spread the air at the outlets** with a fine grille, a honeycomb or small turning vanes, and move
-   the vanes in the widest passages closer together.
+4. **Spread the air at the outlets** with a fine grille, a honeycomb or small turning vanes, and make
+   the widest passages open more gently. Leave the front ends of the vanes until you know which way
+   the fans' air leans.
 5. **For the planned per-channel voltage**, this supports the idea: 12 V on the busy side gives the
    most gain, and one side at 12 V with the other at 6 V needs about as much power as 9 V on both.
 
@@ -167,12 +212,13 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 | Duct and part shapes, print settings and directions | Measured from your files |
 | Fan model, 9 V, laptop placement, side exhaust | Confirmed by you |
 | Ribs and tall fins under or on the covers | Treated as snap-off print supports and left out. Not confirmed |
+| How the air leaves each fan | Estimated shape, tested at three angles |
 | Fan airflow and pressure | Estimated from a similar 5015 blower. The shop does not list them |
 | Laptop's own fan flow and vent resistance | Estimated, with wide ranges |
 | Laptop temperatures used for calibration | Published for a sister model, not yours |
 | Laptop feet, rim gap, room at 25 °C, resting hands at 40 N | Assumed |
 
-Checks that passed: air mass balance within 0.12 % at 9 V, three CFD mesh sizes gave the same outlet pattern, the
+Checks that passed: air mass balance within 0.15 % at 9 V (0.7 % with the stand-in grille), three CFD mesh sizes gave the same outlet pattern (two with the realistic inlet), the
 stress model matched a hand calculation within 2 %, and the heat model's energy balance closes.
 CFD residuals levelled off rather than reaching zero, which is normal for separated flow, so results
 are averaged. Drop impact, fatigue and vibration were not tested.
