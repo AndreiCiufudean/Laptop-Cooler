@@ -1,0 +1,1597 @@
+{
+ "part": "Rear Left Cover",
+ "reference_load_N": 100.0,
+ "layer_axis": "x",
+ "nodes": 40985,
+ "sweep": [
+  {
+   "max_deflection_mm": 0.1671435007809785,
+   "max_principal_MPa": 9.243738144779714,
+   "max_principal_at": [
+    -171.8,
+    10.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.554618392479268,
+   "max_across_layers_at": [
+    -171.8,
+    10.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.527496188026478,
+   "max_von_mises_MPa": 8.271980283246007,
+   "foot_at": [
+    -172,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.3937991852238831,
+   "max_principal_MPa": 9.897412666288346,
+   "max_principal_at": [
+    -167.9,
+    23.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 7.638055529691385,
+   "max_across_layers_at": [
+    -167.9,
+    23.8,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.144128184926991,
+   "max_von_mises_MPa": 8.994932756507591,
+   "foot_at": [
+    -172,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.5129365115496825,
+   "max_principal_MPa": 10.265900182886348,
+   "max_principal_at": [
+    -170.5,
+    41.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.615112754624854,
+   "max_across_layers_at": [
+    -173.7,
+    33.9,
+    25.0
+   ],
+   "p99_9_principal_MPa": 7.807476822651787,
+   "max_von_mises_MPa": 9.334096832281244,
+   "foot_at": [
+    -172,
+    40
+   ]
+  },
+  {
+   "max_deflection_mm": 0.061458458827267845,
+   "max_principal_MPa": 4.800790552199907,
+   "max_principal_at": [
+    -171.8,
+    55.9,
+    25.0
+   ],
+   "max_across_layers_MPa": 4.7888716298757945,
+   "max_across_layers_at": [
+    -171.8,
+    55.9,
+    25.0
+   ],
+   "p99_9_principal_MPa": 2.6480912366320997,
+   "max_von_mises_MPa": 6.407575577647479,
+   "foot_at": [
+    -172,
+    55
+   ]
+  },
+  {
+   "max_deflection_mm": 0.31413536031203826,
+   "max_principal_MPa": 8.098744270266403,
+   "max_principal_at": [
+    -166.3,
+    71.5,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.038997690631086,
+   "max_across_layers_at": [
+    -172.3,
+    64.3,
+    25.0
+   ],
+   "p99_9_principal_MPa": 6.39419582612274,
+   "max_von_mises_MPa": 7.082208751124208,
+   "foot_at": [
+    -172,
+    70
+   ]
+  },
+  {
+   "max_deflection_mm": 0.12360885526082732,
+   "max_principal_MPa": 5.285169886404136,
+   "max_principal_at": [
+    -171.2,
+    85.8,
+    25.0
+   ],
+   "max_across_layers_MPa": 4.974542905491483,
+   "max_across_layers_at": [
+    -171.2,
+    85.8,
+    25.0
+   ],
+   "p99_9_principal_MPa": 3.1069578759006458,
+   "max_von_mises_MPa": 7.576054333001568,
+   "foot_at": [
+    -172,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.22845974260193086,
+   "max_principal_MPa": 9.85929401080589,
+   "max_principal_at": [
+    -172.2,
+    102.5,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.986814222687179,
+   "max_across_layers_at": [
+    -166.9,
+    101.1,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.841475230831256,
+   "max_von_mises_MPa": 8.706845213677674,
+   "foot_at": [
+    -172,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.11681398633384275,
+   "max_principal_MPa": 5.6123820256340125,
+   "max_principal_at": [
+    -171.2,
+    113.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 4.331517545553043,
+   "max_across_layers_at": [
+    -171.2,
+    113.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 3.406483312515422,
+   "max_von_mises_MPa": 5.191715923245983,
+   "foot_at": [
+    -172,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001646384453087781,
+   "max_principal_MPa": 0.2211100521209257,
+   "max_principal_at": [
+    -177.4,
+    134.7,
+    25.0
+   ],
+   "max_across_layers_MPa": 0.18249819122446342,
+   "max_across_layers_at": [
+    -176.2,
+    134.9,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.16199303535810164,
+   "max_von_mises_MPa": 0.6854498760337605,
+   "foot_at": [
+    -172,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.18051893000380503,
+   "max_principal_MPa": 10.102571001696768,
+   "max_principal_at": [
+    -155.4,
+    12.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.461991903127594,
+   "max_across_layers_at": [
+    -155.4,
+    12.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.90620249987062,
+   "max_von_mises_MPa": 8.885336421723776,
+   "foot_at": [
+    -154,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.4254046418159666,
+   "max_principal_MPa": 12.419729049953242,
+   "max_principal_at": [
+    -155.3,
+    25.1,
+    22.5
+   ],
+   "max_across_layers_MPa": 10.908183279734285,
+   "max_across_layers_at": [
+    -155.3,
+    25.1,
+    22.5
+   ],
+   "p99_9_principal_MPa": 10.43568257994017,
+   "max_von_mises_MPa": 11.781022225383138,
+   "foot_at": [
+    -154,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.24402434568030115,
+   "max_principal_MPa": 10.00414938024122,
+   "max_principal_at": [
+    -157.5,
+    40.2,
+    22.5
+   ],
+   "max_across_layers_MPa": 9.942757232025752,
+   "max_across_layers_at": [
+    -157.5,
+    40.2,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.967715421114413,
+   "max_von_mises_MPa": 9.422345418358859,
+   "foot_at": [
+    -154,
+    40
+   ]
+  },
+  {
+   "max_deflection_mm": 0.18792694721863168,
+   "max_principal_MPa": 11.219105944607582,
+   "max_principal_at": [
+    -158.0,
+    55.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 11.11946101886026,
+   "max_across_layers_at": [
+    -158.0,
+    55.3,
+    22.5
+   ],
+   "p99_9_principal_MPa": 8.867863160649058,
+   "max_von_mises_MPa": 10.178606706779448,
+   "foot_at": [
+    -154,
+    55
+   ]
+  },
+  {
+   "max_deflection_mm": 0.18641321302756533,
+   "max_principal_MPa": 9.897447163794483,
+   "max_principal_at": [
+    -157.1,
+    71.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 9.87866684956423,
+   "max_across_layers_at": [
+    -157.1,
+    71.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 7.97297230035632,
+   "max_von_mises_MPa": 9.313689413714497,
+   "foot_at": [
+    -154,
+    70
+   ]
+  },
+  {
+   "max_deflection_mm": 0.22448510670717214,
+   "max_principal_MPa": 10.345555479543812,
+   "max_principal_at": [
+    -159.4,
+    84.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 10.167257478034214,
+   "max_across_layers_at": [
+    -159.4,
+    84.3,
+    22.5
+   ],
+   "p99_9_principal_MPa": 8.124910445643827,
+   "max_von_mises_MPa": 9.74448020648644,
+   "foot_at": [
+    -154,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.3220146894768633,
+   "max_principal_MPa": 10.643969142802202,
+   "max_principal_at": [
+    -157.1,
+    100.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 10.186050043745045,
+   "max_across_layers_at": [
+    -157.1,
+    100.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 8.426634910347977,
+   "max_von_mises_MPa": 10.22998044155406,
+   "foot_at": [
+    -154,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.06007859847929034,
+   "max_principal_MPa": 3.2924024064522346,
+   "max_principal_at": [
+    -160.3,
+    112.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 2.6288971478359757,
+   "max_across_layers_at": [
+    -160.3,
+    112.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 1.8526316201663056,
+   "max_von_mises_MPa": 3.7564307064468077,
+   "foot_at": [
+    -154,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001813708680207504,
+   "max_principal_MPa": 0.1272285205627085,
+   "max_principal_at": [
+    -164.2,
+    131.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.10237272095604551,
+   "max_across_layers_at": [
+    -159.1,
+    135.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.10113388614725037,
+   "max_von_mises_MPa": 0.7382870007771828,
+   "foot_at": [
+    -154,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.03262140883624768,
+   "max_principal_MPa": 3.6562538855063087,
+   "max_principal_at": [
+    -141.3,
+    11.6,
+    22.5
+   ],
+   "max_across_layers_MPa": 3.0646873329565487,
+   "max_across_layers_at": [
+    -141.3,
+    11.6,
+    22.5
+   ],
+   "p99_9_principal_MPa": 2.2318729333844347,
+   "max_von_mises_MPa": 3.471165543854783,
+   "foot_at": [
+    -136,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.06942907943138413,
+   "max_principal_MPa": 4.316451048002828,
+   "max_principal_at": [
+    -143.3,
+    24.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 3.917522916698114,
+   "max_across_layers_at": [
+    -143.3,
+    24.9,
+    22.5
+   ],
+   "p99_9_principal_MPa": 3.2644596369254173,
+   "max_von_mises_MPa": 4.260011409148831,
+   "foot_at": [
+    -136,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.013888521628090518,
+   "max_principal_MPa": 1.4340528870924354,
+   "max_principal_at": [
+    -146.6,
+    38.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 1.1112187644167044,
+   "max_across_layers_at": [
+    -146.6,
+    38.4,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.47390550146412314,
+   "max_von_mises_MPa": 2.440707267513862,
+   "foot_at": [
+    -136,
+    40
+   ]
+  },
+  {
+   "max_deflection_mm": 0.006309914112088144,
+   "max_principal_MPa": 1.1310701070943698,
+   "max_principal_at": [
+    -147.1,
+    66.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.8107938389542013,
+   "max_across_layers_at": [
+    -147.1,
+    66.8,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.5526086846688578,
+   "max_von_mises_MPa": 2.3834897036395377,
+   "foot_at": [
+    -136,
+    70
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0025269485005674176,
+   "max_principal_MPa": 0.45528706332596114,
+   "max_principal_at": [
+    -147.0,
+    85.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.2165671262416446,
+   "max_across_layers_at": [
+    -147.0,
+    85.3,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.16538563592016844,
+   "max_von_mises_MPa": 0.9753582651798083,
+   "foot_at": [
+    -136,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.002353068586324638,
+   "max_principal_MPa": 0.31604391314743074,
+   "max_principal_at": [
+    -146.9,
+    100.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.16036059780065284,
+   "max_across_layers_at": [
+    -149.2,
+    98.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.14070946362447992,
+   "max_von_mises_MPa": 0.588290019426121,
+   "foot_at": [
+    -136,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001441824886373717,
+   "max_principal_MPa": 0.12140882401162363,
+   "max_principal_at": [
+    -145.9,
+    112.1,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.094678898529479,
+   "max_across_layers_at": [
+    -139.0,
+    108.7,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.0936393109606786,
+   "max_von_mises_MPa": 0.6453275487077279,
+   "foot_at": [
+    -136,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0014757825018989219,
+   "max_principal_MPa": 0.13379337914198408,
+   "max_principal_at": [
+    -144.8,
+    135.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.12946487484142227,
+   "max_across_layers_at": [
+    -144.8,
+    135.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.0864177420729195,
+   "max_von_mises_MPa": 0.7113137406747142,
+   "foot_at": [
+    -136,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0020638307915460926,
+   "max_principal_MPa": 0.13682081734006785,
+   "max_principal_at": [
+    -116.9,
+    0.0,
+    25.0
+   ],
+   "max_across_layers_MPa": 0.13680742230705942,
+   "max_across_layers_at": [
+    -116.9,
+    0.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.12300985047845335,
+   "max_von_mises_MPa": 0.725960051434496,
+   "foot_at": [
+    -118,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.002280384649057776,
+   "max_principal_MPa": 0.45834071794187664,
+   "max_principal_at": [
+    -116.1,
+    21.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.1596532507194579,
+   "max_across_layers_at": [
+    -115.3,
+    24.5,
+    26.5
+   ],
+   "p99_9_principal_MPa": 0.27789804002646434,
+   "max_von_mises_MPa": 2.0929014871982647,
+   "foot_at": [
+    -118,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.006322795799725203,
+   "max_principal_MPa": 0.621268326335312,
+   "max_principal_at": [
+    -126.7,
+    88.2,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.16281345871623445,
+   "max_across_layers_at": [
+    -125.9,
+    83.9,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.3893240701374541,
+   "max_von_mises_MPa": 2.646014000821778,
+   "foot_at": [
+    -118,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0034452186428673604,
+   "max_principal_MPa": 0.16429085119501505,
+   "max_principal_at": [
+    -107.8,
+    94.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.11152366132060791,
+   "max_across_layers_at": [
+    -124.1,
+    104.9,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.11693703441232318,
+   "max_von_mises_MPa": 0.7863997392868427,
+   "foot_at": [
+    -118,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0016586121548026686,
+   "max_principal_MPa": 0.1561849090102982,
+   "max_principal_at": [
+    -127.9,
+    120.5,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09453675188827389,
+   "max_across_layers_at": [
+    -121.2,
+    122.9,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09968877303672548,
+   "max_von_mises_MPa": 0.7649211285951804,
+   "foot_at": [
+    -118,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001843599888890963,
+   "max_principal_MPa": 0.12696387238632875,
+   "max_principal_at": [
+    -117.5,
+    127.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.11040736243860032,
+   "max_across_layers_at": [
+    -117.0,
+    123.5,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.096347235083404,
+   "max_von_mises_MPa": 0.6985000830338514,
+   "foot_at": [
+    -118,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.00760570477904833,
+   "max_principal_MPa": 0.9074239817694572,
+   "max_principal_at": [
+    -88.6,
+    10.6,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.898307771548371,
+   "max_across_layers_at": [
+    -94.7,
+    7.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.5754340144767066,
+   "max_von_mises_MPa": 1.8163447852236376,
+   "foot_at": [
+    -100,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.003222139311084786,
+   "max_principal_MPa": 0.6401752155020618,
+   "max_principal_at": [
+    -103.1,
+    21.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.2969246875837364,
+   "max_across_layers_at": [
+    -91.6,
+    17.4,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.34165883330232993,
+   "max_von_mises_MPa": 2.664824249675746,
+   "foot_at": [
+    -100,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0045301234650655595,
+   "max_principal_MPa": 0.5088241011949123,
+   "max_principal_at": [
+    -92.0,
+    88.6,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.20042749274527927,
+   "max_across_layers_at": [
+    -94.9,
+    91.3,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.3055325162186316,
+   "max_von_mises_MPa": 1.6272271480352416,
+   "foot_at": [
+    -100,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.002461069415727773,
+   "max_principal_MPa": 0.16389878270534317,
+   "max_principal_at": [
+    -90.3,
+    104.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.08731499957121212,
+   "max_across_layers_at": [
+    -96.8,
+    107.8,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09157923608680223,
+   "max_von_mises_MPa": 0.6476591485577007,
+   "foot_at": [
+    -100,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0016610376800002189,
+   "max_principal_MPa": 0.1273150913997427,
+   "max_principal_at": [
+    -88.0,
+    117.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.07719662488310386,
+   "max_across_layers_at": [
+    -96.2,
+    123.6,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.10974554782497434,
+   "max_von_mises_MPa": 0.7470327961306497,
+   "foot_at": [
+    -100,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0017295537998511202,
+   "max_principal_MPa": 0.3123935747842117,
+   "max_principal_at": [
+    -104.7,
+    135.0,
+    25.0
+   ],
+   "max_across_layers_MPa": 0.1787403877917449,
+   "max_across_layers_at": [
+    -104.7,
+    135.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.13065466661220013,
+   "max_von_mises_MPa": 0.7485531607304141,
+   "foot_at": [
+    -100,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.29627951330188823,
+   "max_principal_MPa": 10.337306782577638,
+   "max_principal_at": [
+    -82.5,
+    7.2,
+    22.5
+   ],
+   "max_across_layers_MPa": 10.334609336171022,
+   "max_across_layers_at": [
+    -82.5,
+    7.2,
+    22.5
+   ],
+   "p99_9_principal_MPa": 9.066623360191953,
+   "max_von_mises_MPa": 9.36063218931702,
+   "foot_at": [
+    -82,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.002551248822834698,
+   "max_principal_MPa": 0.5014941331408187,
+   "max_principal_at": [
+    -74.0,
+    21.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.22060046904919292,
+   "max_across_layers_at": [
+    -76.3,
+    19.9,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.2937932205640204,
+   "max_von_mises_MPa": 2.39801573902604,
+   "foot_at": [
+    -82,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0042443012298538875,
+   "max_principal_MPa": 0.6925144617289152,
+   "max_principal_at": [
+    -74.3,
+    87.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.23584362956530544,
+   "max_across_layers_at": [
+    -79.4,
+    86.2,
+    25.8
+   ],
+   "p99_9_principal_MPa": 0.42171014067056894,
+   "max_von_mises_MPa": 2.2103830792289836,
+   "foot_at": [
+    -82,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0018935525506903995,
+   "max_principal_MPa": 0.1286622197998403,
+   "max_principal_at": [
+    -90.3,
+    104.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09717134429515516,
+   "max_across_layers_at": [
+    -81.4,
+    106.4,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09115563073436764,
+   "max_von_mises_MPa": 0.6806821675108212,
+   "foot_at": [
+    -82,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0018836677400127216,
+   "max_principal_MPa": 0.13643778455524053,
+   "max_principal_at": [
+    -93.7,
+    112.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.0847961692195614,
+   "max_across_layers_at": [
+    -78.8,
+    108.6,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09630991883629335,
+   "max_von_mises_MPa": 0.756788833049993,
+   "foot_at": [
+    -82,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001720926150374622,
+   "max_principal_MPa": 0.16076231805150892,
+   "max_principal_at": [
+    -72.4,
+    125.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09669301499074537,
+   "max_across_layers_at": [
+    -76.4,
+    135.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.09471150768120624,
+   "max_von_mises_MPa": 0.6637261977696398,
+   "foot_at": [
+    -82,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.010630852101874234,
+   "max_principal_MPa": 1.3961548771151562,
+   "max_principal_at": [
+    -68.4,
+    9.2,
+    25.0
+   ],
+   "max_across_layers_MPa": 1.3461116249129377,
+   "max_across_layers_at": [
+    -68.4,
+    9.2,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.7853263862136527,
+   "max_von_mises_MPa": 2.377096565560937,
+   "foot_at": [
+    -64,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0027942865754191203,
+   "max_principal_MPa": 0.49224744461966274,
+   "max_principal_at": [
+    -66.9,
+    21.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.29176820980296353,
+   "max_across_layers_at": [
+    -58.1,
+    18.9,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.344305673112386,
+   "max_von_mises_MPa": 1.9888504352328962,
+   "foot_at": [
+    -64,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0036553496736857435,
+   "max_principal_MPa": 0.5875276718133018,
+   "max_principal_at": [
+    -74.3,
+    87.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.13809272910340278,
+   "max_across_layers_at": [
+    -69.8,
+    85.3,
+    26.7
+   ],
+   "p99_9_principal_MPa": 0.25215391872043863,
+   "max_von_mises_MPa": 1.924024259584924,
+   "foot_at": [
+    -64,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0022191632182335607,
+   "max_principal_MPa": 0.14278368022768237,
+   "max_principal_at": [
+    -73.7,
+    97.6,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09968279080576135,
+   "max_across_layers_at": [
+    -61.7,
+    92.7,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.08509097818300548,
+   "max_von_mises_MPa": 0.619174115740041,
+   "foot_at": [
+    -64,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0016481750470188137,
+   "max_principal_MPa": 0.12381720775608805,
+   "max_principal_at": [
+    -75.6,
+    110.1,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.07368267454695877,
+   "max_across_layers_at": [
+    -67.4,
+    106.1,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09038202882379162,
+   "max_von_mises_MPa": 0.6620702594415416,
+   "foot_at": [
+    -64,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001822427538209912,
+   "max_principal_MPa": 0.22673376214262517,
+   "max_principal_at": [
+    -60.2,
+    135.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.22663619510079266,
+   "max_across_layers_at": [
+    -60.2,
+    135.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.13653044372497586,
+   "max_von_mises_MPa": 0.8596734282686754,
+   "foot_at": [
+    -64,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0015374365745119002,
+   "max_principal_MPa": 0.33622990100772365,
+   "max_principal_at": [
+    -53.7,
+    11.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.2367376258426733,
+   "max_across_layers_at": [
+    -53.7,
+    11.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.23871551213916378,
+   "max_von_mises_MPa": 0.9458538269876973,
+   "foot_at": [
+    -46,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.00235682824680593,
+   "max_principal_MPa": 0.5254416306611362,
+   "max_principal_at": [
+    -50.6,
+    22.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.2613560748592161,
+   "max_across_layers_at": [
+    -43.6,
+    19.3,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.3112494831005972,
+   "max_von_mises_MPa": 2.1918414118659673,
+   "foot_at": [
+    -46,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0053652389938652605,
+   "max_principal_MPa": 0.5904213933382686,
+   "max_principal_at": [
+    -55.1,
+    88.5,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.16383062637868304,
+   "max_across_layers_at": [
+    -48.2,
+    92.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.381731030932393,
+   "max_von_mises_MPa": 2.005352814568224,
+   "foot_at": [
+    -46,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0017155229069884146,
+   "max_principal_MPa": 0.12583835569872998,
+   "max_principal_at": [
+    -36.1,
+    103.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.08448827976830285,
+   "max_across_layers_at": [
+    -45.1,
+    107.1,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09691137040925697,
+   "max_von_mises_MPa": 0.6843946299789877,
+   "foot_at": [
+    -46,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0019643769875145886,
+   "max_principal_MPa": 0.11926457577512709,
+   "max_principal_at": [
+    -34.9,
+    120.5,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09692863364844408,
+   "max_across_layers_at": [
+    -41.7,
+    108.7,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09853141347009664,
+   "max_von_mises_MPa": 0.7270269525049571,
+   "foot_at": [
+    -46,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0016803954722445216,
+   "max_principal_MPa": 0.12293262910256415,
+   "max_principal_at": [
+    -56.5,
+    135.0,
+    25.0
+   ],
+   "max_across_layers_MPa": 0.11019512794646903,
+   "max_across_layers_at": [
+    -52.8,
+    135.0,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.08706784318795735,
+   "max_von_mises_MPa": 0.6051096814343879,
+   "foot_at": [
+    -46,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.001590287646438804,
+   "max_principal_MPa": 0.19332680888243384,
+   "max_principal_at": [
+    -18.3,
+    5.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.16165761967912895,
+   "max_across_layers_at": [
+    -25.1,
+    0.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.13962660489742623,
+   "max_von_mises_MPa": 0.7847506763939066,
+   "foot_at": [
+    -28,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.08732039353480486,
+   "max_principal_MPa": 8.496776120076847,
+   "max_principal_at": [
+    -20.2,
+    22.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 5.5549619564749415,
+   "max_across_layers_at": [
+    -20.2,
+    22.9,
+    22.5
+   ],
+   "p99_9_principal_MPa": 4.825894500493531,
+   "max_von_mises_MPa": 8.026672958820871,
+   "foot_at": [
+    -28,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.00925346777141882,
+   "max_principal_MPa": 0.5393622830920066,
+   "max_principal_at": [
+    -25.0,
+    87.8,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.22164303744635228,
+   "max_across_layers_at": [
+    -20.9,
+    84.4,
+    25.9
+   ],
+   "p99_9_principal_MPa": 0.3058814683523325,
+   "max_von_mises_MPa": 1.7728572926938146,
+   "foot_at": [
+    -28,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.002134580240960905,
+   "max_principal_MPa": 0.17254965709595302,
+   "max_principal_at": [
+    -18.2,
+    103.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.09918245706812513,
+   "max_across_layers_at": [
+    -28.3,
+    93.7,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.10151131934181755,
+   "max_von_mises_MPa": 0.7977620817952848,
+   "foot_at": [
+    -28,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0015765901625968098,
+   "max_principal_MPa": 0.14300010224626034,
+   "max_principal_at": [
+    -19.0,
+    117.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.10068309443710957,
+   "max_across_layers_at": [
+    -26.6,
+    121.5,
+    25.0
+   ],
+   "p99_9_principal_MPa": 0.09952609671920486,
+   "max_von_mises_MPa": 0.7163811029709745,
+   "foot_at": [
+    -28,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0020202593286490233,
+   "max_principal_MPa": 0.1481535473084377,
+   "max_principal_at": [
+    -36.8,
+    135.0,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.10928961692473463,
+   "max_across_layers_at": [
+    -34.3,
+    124.5,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.10188214075966463,
+   "max_von_mises_MPa": 0.743685490379755,
+   "foot_at": [
+    -28,
+    130
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0015955332177726913,
+   "max_principal_MPa": 0.2570919632802303,
+   "max_principal_at": [
+    -0.0,
+    11.9,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.16434752936220898,
+   "max_across_layers_at": [
+    -13.2,
+    2.5,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.13138776777448521,
+   "max_von_mises_MPa": 0.8859398618142763,
+   "foot_at": [
+    -10,
+    10
+   ]
+  },
+  {
+   "max_deflection_mm": 0.10146011413609578,
+   "max_principal_MPa": 7.34935332127727,
+   "max_principal_at": [
+    -11.0,
+    25.1,
+    22.5
+   ],
+   "max_across_layers_MPa": 6.783121568616718,
+   "max_across_layers_at": [
+    -11.0,
+    25.1,
+    22.5
+   ],
+   "p99_9_principal_MPa": 6.038473255772859,
+   "max_von_mises_MPa": 6.9563161569843635,
+   "foot_at": [
+    -10,
+    25
+   ]
+  },
+  {
+   "max_deflection_mm": 0.032648269733636846,
+   "max_principal_MPa": 6.138954674475869,
+   "max_principal_at": [
+    -7.5,
+    40.1,
+    22.5
+   ],
+   "max_across_layers_MPa": 5.991525662016282,
+   "max_across_layers_at": [
+    -7.5,
+    40.1,
+    22.5
+   ],
+   "p99_9_principal_MPa": 3.0061888819645377,
+   "max_von_mises_MPa": 5.4934997334691476,
+   "foot_at": [
+    -10,
+    40
+   ]
+  },
+  {
+   "max_deflection_mm": 0.009604065695423804,
+   "max_principal_MPa": 1.8028576631483915,
+   "max_principal_at": [
+    -2.7,
+    50.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 1.530768973873651,
+   "max_across_layers_at": [
+    -2.7,
+    50.4,
+    22.5
+   ],
+   "p99_9_principal_MPa": 1.149690250401208,
+   "max_von_mises_MPa": 5.014409265935049,
+   "foot_at": [
+    -10,
+    55
+   ]
+  },
+  {
+   "max_deflection_mm": 0.02065410969465718,
+   "max_principal_MPa": 2.09458676753015,
+   "max_principal_at": [
+    -3.9,
+    68.3,
+    22.5
+   ],
+   "max_across_layers_MPa": 1.8685621218613246,
+   "max_across_layers_at": [
+    -3.9,
+    68.3,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.9266032964929981,
+   "max_von_mises_MPa": 2.925855408899237,
+   "foot_at": [
+    -10,
+    70
+   ]
+  },
+  {
+   "max_deflection_mm": 0.010824624852426613,
+   "max_principal_MPa": 1.7343953379208061,
+   "max_principal_at": [
+    -7.0,
+    86.4,
+    22.5
+   ],
+   "max_across_layers_MPa": 1.7059429987420716,
+   "max_across_layers_at": [
+    -7.0,
+    86.4,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.6035767663781524,
+   "max_von_mises_MPa": 1.8808636644160526,
+   "foot_at": [
+    -10,
+    85
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0059677260640052755,
+   "max_principal_MPa": 1.368128769964685,
+   "max_principal_at": [
+    -6.3,
+    99.7,
+    22.5
+   ],
+   "max_across_layers_MPa": 1.3636575958169879,
+   "max_across_layers_at": [
+    -6.3,
+    99.7,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.3530942838197845,
+   "max_von_mises_MPa": 1.4079984961272944,
+   "foot_at": [
+    -10,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.0046056840151203725,
+   "max_principal_MPa": 0.870549155973789,
+   "max_principal_at": [
+    -7.8,
+    114.2,
+    22.5
+   ],
+   "max_across_layers_MPa": 0.7019771591340839,
+   "max_across_layers_at": [
+    -10.4,
+    118.5,
+    22.5
+   ],
+   "p99_9_principal_MPa": 0.3683614001733119,
+   "max_von_mises_MPa": 1.3645253963355064,
+   "foot_at": [
+    -10,
+    115
+   ]
+  },
+  {
+   "max_deflection_mm": 0.03576779393479734,
+   "max_principal_MPa": 3.844289482142292,
+   "max_principal_at": [
+    -4.8,
+    135.0,
+    25.0
+   ],
+   "max_across_layers_MPa": 3.663929553028074,
+   "max_across_layers_at": [
+    -4.8,
+    135.0,
+    25.0
+   ],
+   "p99_9_principal_MPa": 1.1738614852082843,
+   "max_von_mises_MPa": 4.212605650801318,
+   "foot_at": [
+    -10,
+    130
+   ]
+  }
+ ],
+ "worst_stress_foot": {
+  "max_deflection_mm": 0.4254046418159666,
+  "max_principal_MPa": 12.419729049953242,
+  "max_principal_at": [
+   -155.3,
+   25.1,
+   22.5
+  ],
+  "max_across_layers_MPa": 10.908183279734285,
+  "max_across_layers_at": [
+   -155.3,
+   25.1,
+   22.5
+  ],
+  "p99_9_principal_MPa": 10.43568257994017,
+  "max_von_mises_MPa": 11.781022225383138,
+  "foot_at": [
+   -154,
+   25
+  ]
+ },
+ "worst_deflection_foot": {
+  "max_deflection_mm": 0.5129365115496825,
+  "max_principal_MPa": 10.265900182886348,
+  "max_principal_at": [
+   -170.5,
+   41.4,
+   22.5
+  ],
+  "max_across_layers_MPa": 6.615112754624854,
+  "max_across_layers_at": [
+   -173.7,
+   33.9,
+   25.0
+  ],
+  "p99_9_principal_MPa": 7.807476822651787,
+  "max_von_mises_MPa": 9.334096832281244,
+  "foot_at": [
+   -172,
+   40
+  ]
+ },
+ "hand_patch": {
+  "max_deflection_mm": 0.07749045796953845,
+  "max_principal_MPa": 6.665962073340193,
+  "max_principal_at": [
+   -173.7,
+   33.9,
+   25.0
+  ],
+  "max_across_layers_MPa": 5.950116186122389,
+  "max_across_layers_at": [
+   -173.7,
+   33.9,
+   25.0
+  ],
+  "p99_9_principal_MPa": 3.3682309439238374,
+  "max_von_mises_MPa": 7.705494263373137,
+  "at": [
+   -172,
+   40
+  ]
+ },
+ "hand_patch_second_solver": {
+  "max_deflection_mm": 0.292858005115325,
+  "max_principal_MPa": 6.859797132072126,
+  "max_principal_at": [
+   -173.7,
+   33.9,
+   25.0
+  ],
+  "max_across_layers_MPa": 6.101138631502909,
+  "max_across_layers_at": [
+   -173.7,
+   33.9,
+   25.0
+  ],
+  "p99_9_principal_MPa": 3.6250603384154054,
+  "max_von_mises_MPa": 7.937063325745323
+ },
+ "laptop_on_rim": {
+  "max_deflection_mm": 0.0005263289949081089,
+  "max_principal_MPa": 0.043587362271873646,
+  "max_principal_at": [
+   -6.3,
+   57.4,
+   22.5
+  ],
+  "max_across_layers_MPa": 0.04115780462002263,
+  "max_across_layers_at": [
+   -6.3,
+   57.4,
+   22.5
+  ],
+  "p99_9_principal_MPa": 0.03314734395712791,
+  "max_von_mises_MPa": 0.12671048234789156
+ },
+ "seconds": 1782
+}

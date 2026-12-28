@@ -1,0 +1,1623 @@
+{
+ "airflow_input": {
+  "k_left": 1829553.0703837161,
+  "k_right": 1784134.946213081,
+  "recirculation": 1.1931592743410288e-05,
+  "recirculation_range": [
+   0.0,
+   0.03
+  ],
+  "recirculation_rear_vents": 0.37846140032873876,
+  "status": "airflow file, status: final"
+ },
+ "laptop": {
+  "draws": 24000,
+  "seed": 82,
+  "accepted_fraction": 0.173,
+  "accepted_samples": 4152,
+  "loads": {
+   "gaming": {
+    "desk": {
+     "cpu_C": {
+      "p10": 75.55,
+      "median": 88.31,
+      "p90": 97.98
+     },
+     "gpu_C": {
+      "p10": 79.44,
+      "median": 82.61,
+      "p90": 85.58
+     },
+     "exhaust_cpu_C": {
+      "p10": 27.53,
+      "median": 31.65,
+      "p90": 35.39
+     },
+     "exhaust_gpu_C": {
+      "p10": 48.79,
+      "median": 54.93,
+      "p90": 62.98
+     },
+     "flow_gain_pct": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "laptop_flow_cfm": {
+      "p10": 8.9,
+      "median": 11.4,
+      "p90": 14.12
+     },
+     "cpu_change_K": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "gpu_change_K": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "chance_gpu_cooler": 0.0
+    },
+    "raised_no_cooler": {
+     "cpu_C": {
+      "p10": 73.7,
+      "median": 85.97,
+      "p90": 95.47
+     },
+     "gpu_C": {
+      "p10": 76.08,
+      "median": 79.65,
+      "p90": 83.02
+     },
+     "exhaust_cpu_C": {
+      "p10": 27.21,
+      "median": 30.88,
+      "p90": 34.13
+     },
+     "exhaust_gpu_C": {
+      "p10": 46.77,
+      "median": 52.11,
+      "p90": 59.56
+     },
+     "flow_gain_pct": {
+      "p10": 4.3,
+      "median": 10.0,
+      "p90": 18.18
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.89,
+      "median": 12.63,
+      "p90": 15.44
+     },
+     "cpu_change_K": {
+      "p10": -4.03,
+      "median": -2.02,
+      "p90": -0.9
+     },
+     "gpu_change_K": {
+      "p10": -5.08,
+      "median": -2.7,
+      "p90": -1.2
+     },
+     "chance_gpu_cooler": 1.0
+    },
+    "cooler_fans_off": {
+     "cpu_C": {
+      "p10": 75.5,
+      "median": 88.33,
+      "p90": 99.23
+     },
+     "gpu_C": {
+      "p10": 78.32,
+      "median": 82.7,
+      "p90": 87.84
+     },
+     "exhaust_cpu_C": {
+      "p10": 27.62,
+      "median": 31.78,
+      "p90": 35.35
+     },
+     "exhaust_gpu_C": {
+      "p10": 49.43,
+      "median": 55.29,
+      "p90": 62.67
+     },
+     "flow_gain_pct": {
+      "p10": -16.48,
+      "median": -3.07,
+      "p90": 6.55
+     },
+     "laptop_flow_cfm": {
+      "p10": 8.64,
+      "median": 10.84,
+      "p90": 13.23
+     },
+     "cpu_change_K": {
+      "p10": -2.47,
+      "median": 0.02,
+      "p90": 3.62
+     },
+     "gpu_change_K": {
+      "p10": -3.15,
+      "median": 0.03,
+      "p90": 4.56
+     },
+     "chance_gpu_cooler": 0.5
+    },
+    "cooler_fan_6V": {
+     "cpu_C": {
+      "p10": 75.27,
+      "median": 87.77,
+      "p90": 97.85
+     },
+     "gpu_C": {
+      "p10": 77.84,
+      "median": 81.81,
+      "p90": 85.82
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.13,
+      "median": 32.0,
+      "p90": 35.27
+     },
+     "exhaust_gpu_C": {
+      "p10": 48.94,
+      "median": 54.23,
+      "p90": 61.27
+     },
+     "flow_gain_pct": {
+      "p10": -6.96,
+      "median": 1.77,
+      "p90": 10.54
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.29,
+      "median": 11.57,
+      "p90": 13.9
+     },
+     "cpu_change_K": {
+      "p10": -2.61,
+      "median": -0.34,
+      "p90": 1.68
+     },
+     "gpu_change_K": {
+      "p10": -3.58,
+      "median": -0.69,
+      "p90": 1.97
+     },
+     "chance_gpu_cooler": 0.63,
+     "blower_flow_cfm": {
+      "p10": 6.26,
+      "median": 7.51,
+      "p90": 9.41
+     },
+     "leak_pct_of_blower": {
+      "p10": -87.46,
+      "median": -52.08,
+      "p90": -18.39
+     },
+     "plenum_pa": {
+      "p10": -40.86,
+      "median": -16.58,
+      "p90": -5.71
+     },
+     "fan_preheat_K": {
+      "p10": 0.59,
+      "median": 0.74,
+      "p90": 0.89
+     }
+    },
+    "cooler_fan_9V": {
+     "cpu_C": {
+      "p10": 74.98,
+      "median": 87.32,
+      "p90": 97.18
+     },
+     "gpu_C": {
+      "p10": 77.34,
+      "median": 81.2,
+      "p90": 85.1
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.22,
+      "median": 31.97,
+      "p90": 35.13
+     },
+     "exhaust_gpu_C": {
+      "p10": 48.5,
+      "median": 53.61,
+      "p90": 60.63
+     },
+     "flow_gain_pct": {
+      "p10": -3.09,
+      "median": 4.18,
+      "p90": 12.95
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.54,
+      "median": 11.92,
+      "p90": 14.26
+     },
+     "cpu_change_K": {
+      "p10": -2.99,
+      "median": -0.71,
+      "p90": 1.1
+     },
+     "gpu_change_K": {
+      "p10": -4.06,
+      "median": -1.22,
+      "p90": 1.14
+     },
+     "chance_gpu_cooler": 0.74,
+     "blower_flow_cfm": {
+      "p10": 7.97,
+      "median": 9.35,
+      "p90": 10.66
+     },
+     "leak_pct_of_blower": {
+      "p10": -53.79,
+      "median": -26.3,
+      "p90": -5.99
+     },
+     "plenum_pa": {
+      "p10": -28.12,
+      "median": -7.68,
+      "p90": -0.43
+     },
+     "fan_preheat_K": {
+      "p10": 0.78,
+      "median": 0.89,
+      "p90": 1.04
+     }
+    },
+    "cooler_fan_12V": {
+     "cpu_C": {
+      "p10": 74.74,
+      "median": 86.91,
+      "p90": 96.6
+     },
+     "gpu_C": {
+      "p10": 76.71,
+      "median": 80.67,
+      "p90": 84.36
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.22,
+      "median": 31.86,
+      "p90": 34.99
+     },
+     "exhaust_gpu_C": {
+      "p10": 48.01,
+      "median": 52.99,
+      "p90": 60.08
+     },
+     "flow_gain_pct": {
+      "p10": -0.04,
+      "median": 6.47,
+      "p90": 15.26
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.74,
+      "median": 12.21,
+      "p90": 14.66
+     },
+     "cpu_change_K": {
+      "p10": -3.47,
+      "median": -1.1,
+      "p90": 0.6
+     },
+     "gpu_change_K": {
+      "p10": -4.62,
+      "median": -1.74,
+      "p90": 0.46
+     },
+     "chance_gpu_cooler": 0.84,
+     "blower_flow_cfm": {
+      "p10": 9.85,
+      "median": 11.45,
+      "p90": 13.06
+     },
+     "leak_pct_of_blower": {
+      "p10": -28.83,
+      "median": -6.95,
+      "p90": 14.81
+     },
+     "plenum_pa": {
+      "p10": -14.38,
+      "median": -0.84,
+      "p90": 4.27
+     },
+     "fan_preheat_K": {
+      "p10": 0.85,
+      "median": 0.97,
+      "p90": 1.13
+     }
+    }
+   },
+   "full_load": {
+    "desk": {
+     "cpu_C": {
+      "p10": 97.86,
+      "median": 111.82,
+      "p90": 124.85
+     },
+     "gpu_C": {
+      "p10": 86.19,
+      "median": 89.69,
+      "p90": 94.93
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.39,
+      "median": 34.26,
+      "p90": 39.9
+     },
+     "exhaust_gpu_C": {
+      "p10": 51.52,
+      "median": 58.98,
+      "p90": 68.41
+     },
+     "flow_gain_pct": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "laptop_flow_cfm": {
+      "p10": 8.9,
+      "median": 11.4,
+      "p90": 14.12
+     },
+     "cpu_change_K": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "gpu_change_K": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "chance_gpu_cooler": 0.0
+    },
+    "raised_no_cooler": {
+     "cpu_C": {
+      "p10": 95.37,
+      "median": 109.05,
+      "p90": 121.9
+     },
+     "gpu_C": {
+      "p10": 82.38,
+      "median": 86.49,
+      "p90": 91.78
+     },
+     "exhaust_cpu_C": {
+      "p10": 27.97,
+      "median": 33.24,
+      "p90": 38.16
+     },
+     "exhaust_gpu_C": {
+      "p10": 49.33,
+      "median": 55.79,
+      "p90": 64.39
+     },
+     "flow_gain_pct": {
+      "p10": 4.3,
+      "median": 10.0,
+      "p90": 18.18
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.89,
+      "median": 12.63,
+      "p90": 15.44
+     },
+     "cpu_change_K": {
+      "p10": -4.74,
+      "median": -2.4,
+      "p90": -1.07
+     },
+     "gpu_change_K": {
+      "p10": -5.8,
+      "median": -3.07,
+      "p90": -1.37
+     },
+     "chance_gpu_cooler": 1.0
+    },
+    "cooler_fans_off": {
+     "cpu_C": {
+      "p10": 97.7,
+      "median": 112.05,
+      "p90": 126.09
+     },
+     "gpu_C": {
+      "p10": 84.91,
+      "median": 90.1,
+      "p90": 97.16
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.51,
+      "median": 34.45,
+      "p90": 39.8
+     },
+     "exhaust_gpu_C": {
+      "p10": 52.18,
+      "median": 59.33,
+      "p90": 68.26
+     },
+     "flow_gain_pct": {
+      "p10": -16.48,
+      "median": -3.07,
+      "p90": 6.55
+     },
+     "laptop_flow_cfm": {
+      "p10": 8.64,
+      "median": 10.84,
+      "p90": 13.23
+     },
+     "cpu_change_K": {
+      "p10": -2.92,
+      "median": 0.03,
+      "p90": 4.26
+     },
+     "gpu_change_K": {
+      "p10": -3.6,
+      "median": 0.03,
+      "p90": 5.21
+     },
+     "chance_gpu_cooler": 0.5
+    },
+    "cooler_fan_6V": {
+     "cpu_C": {
+      "p10": 97.2,
+      "median": 111.15,
+      "p90": 124.4
+     },
+     "gpu_C": {
+      "p10": 84.25,
+      "median": 88.81,
+      "p90": 94.71
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.95,
+      "median": 34.48,
+      "p90": 39.52
+     },
+     "exhaust_gpu_C": {
+      "p10": 51.6,
+      "median": 58.06,
+      "p90": 66.39
+     },
+     "flow_gain_pct": {
+      "p10": -6.96,
+      "median": 1.77,
+      "p90": 10.54
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.29,
+      "median": 11.57,
+      "p90": 13.9
+     },
+     "cpu_change_K": {
+      "p10": -3.22,
+      "median": -0.55,
+      "p90": 1.87
+     },
+     "gpu_change_K": {
+      "p10": -4.18,
+      "median": -0.88,
+      "p90": 2.16
+     },
+     "chance_gpu_cooler": 0.65,
+     "blower_flow_cfm": {
+      "p10": 6.26,
+      "median": 7.51,
+      "p90": 9.41
+     },
+     "leak_pct_of_blower": {
+      "p10": -87.46,
+      "median": -52.08,
+      "p90": -18.39
+     },
+     "plenum_pa": {
+      "p10": -40.86,
+      "median": -16.58,
+      "p90": -5.71
+     },
+     "fan_preheat_K": {
+      "p10": 0.59,
+      "median": 0.74,
+      "p90": 0.89
+     }
+    },
+    "cooler_fan_9V": {
+     "cpu_C": {
+      "p10": 96.72,
+      "median": 110.61,
+      "p90": 123.65
+     },
+     "gpu_C": {
+      "p10": 83.64,
+      "median": 88.12,
+      "p90": 93.88
+     },
+     "exhaust_cpu_C": {
+      "p10": 29.02,
+      "median": 34.38,
+      "p90": 39.22
+     },
+     "exhaust_gpu_C": {
+      "p10": 51.12,
+      "median": 57.37,
+      "p90": 65.53
+     },
+     "flow_gain_pct": {
+      "p10": -3.09,
+      "median": 4.18,
+      "p90": 12.95
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.54,
+      "median": 11.92,
+      "p90": 14.26
+     },
+     "cpu_change_K": {
+      "p10": -3.7,
+      "median": -1.01,
+      "p90": 1.13
+     },
+     "gpu_change_K": {
+      "p10": -4.75,
+      "median": -1.52,
+      "p90": 1.18
+     },
+     "chance_gpu_cooler": 0.76,
+     "blower_flow_cfm": {
+      "p10": 7.97,
+      "median": 9.35,
+      "p90": 10.66
+     },
+     "leak_pct_of_blower": {
+      "p10": -53.79,
+      "median": -26.3,
+      "p90": -5.99
+     },
+     "plenum_pa": {
+      "p10": -28.12,
+      "median": -7.68,
+      "p90": -0.43
+     },
+     "fan_preheat_K": {
+      "p10": 0.78,
+      "median": 0.89,
+      "p90": 1.04
+     }
+    },
+    "cooler_fan_12V": {
+     "cpu_C": {
+      "p10": 96.26,
+      "median": 110.05,
+      "p90": 122.97
+     },
+     "gpu_C": {
+      "p10": 83.04,
+      "median": 87.47,
+      "p90": 93.08
+     },
+     "exhaust_cpu_C": {
+      "p10": 28.98,
+      "median": 34.22,
+      "p90": 38.94
+     },
+     "exhaust_gpu_C": {
+      "p10": 50.52,
+      "median": 56.69,
+      "p90": 64.97
+     },
+     "flow_gain_pct": {
+      "p10": -0.04,
+      "median": 6.47,
+      "p90": 15.26
+     },
+     "laptop_flow_cfm": {
+      "p10": 9.74,
+      "median": 12.21,
+      "p90": 14.66
+     },
+     "cpu_change_K": {
+      "p10": -4.25,
+      "median": -1.49,
+      "p90": 0.51
+     },
+     "gpu_change_K": {
+      "p10": -5.43,
+      "median": -2.12,
+      "p90": 0.38
+     },
+     "chance_gpu_cooler": 0.86,
+     "blower_flow_cfm": {
+      "p10": 9.85,
+      "median": 11.45,
+      "p90": 13.06
+     },
+     "leak_pct_of_blower": {
+      "p10": -28.83,
+      "median": -6.95,
+      "p90": 14.81
+     },
+     "plenum_pa": {
+      "p10": -14.38,
+      "median": -0.84,
+      "p90": 4.27
+     },
+     "fan_preheat_K": {
+      "p10": 0.85,
+      "median": 0.97,
+      "p90": 1.13
+     }
+    }
+   }
+  },
+  "chip_to_sink_W_K": {
+   "cpu": {
+    "p10": 0.12,
+    "median": 0.38,
+    "p90": 0.78
+   },
+   "gpu": {
+    "p10": 3.86,
+    "median": 7.94,
+    "p90": 30.3
+   }
+  },
+  "max_energy_imbalance_W": 1.9042545318370685e-12,
+  "no_extra_reingestion_gaming": {
+   "cpu_change_K": {
+    "p10": -2.0,
+    "median": 0.04,
+    "p90": 1.58
+   },
+   "gpu_change_K": {
+    "p10": -2.81,
+    "median": -0.25,
+    "p90": 1.77
+   }
+  },
+  "half_exhaust_at_back_gaming": {
+   "reingestion": 0.378,
+   "cpu_change_K": {
+    "p10": 7.83,
+    "median": 11.05,
+    "p90": 15.6
+   },
+   "gpu_change_K": {
+    "p10": 10.49,
+    "median": 13.84,
+    "p90": 17.98
+   }
+  },
+  "cooler_against_just_lifting_gaming": {
+   "cpu_change_K": {
+    "p10": 0.21,
+    "median": 1.38,
+    "p90": 2.73
+   },
+   "gpu_change_K": {
+    "p10": -0.04,
+    "median": 1.53,
+    "p90": 3.21
+   }
+  },
+  "break_even_reingestion": {
+   "fan_6V": 0.04,
+   "fan_9V": 0.059,
+   "fan_12V": 0.077
+  },
+  "sensitivity_gpu_change": [
+   {
+    "input": "desk_share",
+    "low": 0.37,
+    "high": -3.25,
+    "variance_share": 0.315
+   },
+   {
+    "input": "operating_fraction",
+    "low": -3.01,
+    "high": -0.47,
+    "variance_share": 0.155
+   },
+   {
+    "input": "desk_reingestion",
+    "low": -0.07,
+    "high": -2.55,
+    "variance_share": 0.155
+   },
+   {
+    "input": "rim_gap_mm",
+    "low": -0.16,
+    "high": -1.88,
+    "variance_share": 0.067
+   },
+   {
+    "input": "laptop_fan_cfm",
+    "low": -2.24,
+    "high": -0.67,
+    "variance_share": 0.059
+   },
+   {
+    "input": "vent_match",
+    "low": -1.96,
+    "high": -0.61,
+    "variance_share": 0.047
+   },
+   {
+    "input": "fan_strength",
+    "low": -0.67,
+    "high": -1.95,
+    "variance_share": 0.044
+   },
+   {
+    "input": "fin_effectiveness",
+    "low": -0.35,
+    "high": -1.8,
+    "variance_share": 0.037
+   },
+   {
+    "input": "laptop_fan_pa",
+    "low": -0.89,
+    "high": -1.61,
+    "variance_share": 0.015
+   },
+   {
+    "input": "cooler_reingestion",
+    "low": -1.69,
+    "high": -0.93,
+    "variance_share": 0.013
+   },
+   {
+    "input": "fit_loss_heads",
+    "low": -1.47,
+    "high": -1.17,
+    "variance_share": 0.007
+   },
+   {
+    "input": "cal_gaming_cpu_W",
+    "low": -1.56,
+    "high": -1.22,
+    "variance_share": 0.003
+   },
+   {
+    "input": "duct_k_factor",
+    "low": -1.14,
+    "high": -1.19,
+    "variance_share": 0.003
+   },
+   {
+    "input": "stopped_fan_k",
+    "low": -1.33,
+    "high": -1.28,
+    "variance_share": 0.003
+   },
+   {
+    "input": "fin_exponent",
+    "low": -1.35,
+    "high": -1.56,
+    "variance_share": 0.002
+   },
+   {
+    "input": "cal_cpu_only_W",
+    "low": -1.28,
+    "high": -1.27,
+    "variance_share": 0.002
+   },
+   {
+    "input": "shared_pipe_W_K",
+    "low": -1.49,
+    "high": -1.3,
+    "variance_share": 0.001
+   }
+  ],
+  "transient": {
+   "minutes_to_95pct": {
+    "cpu": 5.8,
+    "gpu": 5.6
+   },
+   "end_desk_C": [
+    77.6,
+    82.6
+   ],
+   "end_cooler_C": [
+    77.2,
+    81.4
+   ]
+  }
+ },
+ "printed_body": {
+  "sections_x_mm": [
+   -120,
+   -60,
+   60,
+   120
+  ],
+  "inlet_air_C": 25.0,
+  "pla_limits_C": {
+   "heat deflection at 1.8 MPa": 54.0,
+   "Vicat softening": 57.0,
+   "glass transition": 60.0
+  },
+  "laptop_rear_edge_y_mm": 135.0,
+  "hottest_C": {
+   "fans_on": {
+    "underside_40_deck_air_30": 39.3,
+    "underside_40_deck_air_40": 39.3,
+    "underside_40_deck_air_50": 45.2,
+    "underside_40_deck_air_60": 53.3,
+    "underside_40_deck_air_70": 61.3,
+    "underside_46.6_deck_air_30": 45.6,
+    "underside_46.6_deck_air_40": 45.6,
+    "underside_46.6_deck_air_50": 45.6,
+    "underside_46.6_deck_air_60": 53.4,
+    "underside_46.6_deck_air_70": 61.4,
+    "underside_55_deck_air_30": 53.6,
+    "underside_55_deck_air_40": 53.6,
+    "underside_55_deck_air_50": 53.6,
+    "underside_55_deck_air_60": 53.6,
+    "underside_55_deck_air_70": 61.5,
+    "underside_60_deck_air_30": 58.4,
+    "underside_60_deck_air_40": 58.4,
+    "underside_60_deck_air_50": 58.4,
+    "underside_60_deck_air_60": 58.4,
+    "underside_60_deck_air_70": 61.6
+   },
+   "fans_off_still_air": {
+    "underside_40_deck_air_30": 39.8,
+    "underside_40_deck_air_40": 39.8,
+    "underside_40_deck_air_50": 47.7,
+    "underside_40_deck_air_60": 56.7,
+    "underside_40_deck_air_70": 65.7,
+    "underside_46.6_deck_air_30": 46.3,
+    "underside_46.6_deck_air_40": 46.3,
+    "underside_46.6_deck_air_50": 47.9,
+    "underside_46.6_deck_air_60": 56.8,
+    "underside_46.6_deck_air_70": 65.8,
+    "underside_55_deck_air_30": 54.6,
+    "underside_55_deck_air_40": 54.6,
+    "underside_55_deck_air_50": 54.6,
+    "underside_55_deck_air_60": 57.1,
+    "underside_55_deck_air_70": 66.0,
+    "underside_60_deck_air_30": 59.5,
+    "underside_60_deck_air_40": 59.5,
+    "underside_60_deck_air_50": 59.5,
+    "underside_60_deck_air_60": 59.5,
+    "underside_60_deck_air_70": 66.1
+   }
+  },
+  "zone_max_C": {
+   "fans_on": {
+    "underside_40_deck_air_30": {
+     "front covers": 38.0,
+     "rear covers and rims": 39.3,
+     "fan covers": 31.6,
+     "duct roof": 33.5,
+     "front base": 37.4
+    },
+    "underside_40_deck_air_40": {
+     "front covers": 38.0,
+     "rear covers and rims": 39.3,
+     "fan covers": 37.3,
+     "duct roof": 34.5,
+     "front base": 37.4
+    },
+    "underside_40_deck_air_50": {
+     "front covers": 38.0,
+     "rear covers and rims": 40.3,
+     "fan covers": 45.2,
+     "duct roof": 38.1,
+     "front base": 37.4
+    },
+    "underside_40_deck_air_60": {
+     "front covers": 38.0,
+     "rear covers and rims": 44.4,
+     "fan covers": 53.3,
+     "duct roof": 41.7,
+     "front base": 37.4
+    },
+    "underside_40_deck_air_70": {
+     "front covers": 38.0,
+     "rear covers and rims": 48.5,
+     "fan covers": 61.3,
+     "duct roof": 45.2,
+     "front base": 37.4
+    },
+    "underside_46.6_deck_air_30": {
+     "front covers": 43.8,
+     "rear covers and rims": 45.6,
+     "fan covers": 33.6,
+     "duct roof": 37.2,
+     "front base": 42.9
+    },
+    "underside_46.6_deck_air_40": {
+     "front covers": 43.8,
+     "rear covers and rims": 45.6,
+     "fan covers": 38.2,
+     "duct roof": 37.7,
+     "front base": 42.9
+    },
+    "underside_46.6_deck_air_50": {
+     "front covers": 43.8,
+     "rear covers and rims": 45.6,
+     "fan covers": 45.4,
+     "duct roof": 39.9,
+     "front base": 42.9
+    },
+    "underside_46.6_deck_air_60": {
+     "front covers": 43.8,
+     "rear covers and rims": 46.6,
+     "fan covers": 53.4,
+     "duct roof": 43.5,
+     "front base": 42.9
+    },
+    "underside_46.6_deck_air_70": {
+     "front covers": 43.8,
+     "rear covers and rims": 50.7,
+     "fan covers": 61.4,
+     "duct roof": 47.1,
+     "front base": 42.9
+    },
+    "underside_55_deck_air_30": {
+     "front covers": 51.0,
+     "rear covers and rims": 53.6,
+     "fan covers": 36.0,
+     "duct roof": 41.9,
+     "front base": 49.8
+    },
+    "underside_55_deck_air_40": {
+     "front covers": 51.0,
+     "rear covers and rims": 53.6,
+     "fan covers": 40.6,
+     "duct roof": 42.3,
+     "front base": 49.8
+    },
+    "underside_55_deck_air_50": {
+     "front covers": 51.0,
+     "rear covers and rims": 53.6,
+     "fan covers": 45.5,
+     "duct roof": 42.9,
+     "front base": 49.8
+    },
+    "underside_55_deck_air_60": {
+     "front covers": 51.0,
+     "rear covers and rims": 53.6,
+     "fan covers": 53.5,
+     "duct roof": 45.8,
+     "front base": 49.8
+    },
+    "underside_55_deck_air_70": {
+     "front covers": 51.0,
+     "rear covers and rims": 53.6,
+     "fan covers": 61.5,
+     "duct roof": 49.4,
+     "front base": 49.8
+    },
+    "underside_60_deck_air_30": {
+     "front covers": 55.4,
+     "rear covers and rims": 58.4,
+     "fan covers": 37.5,
+     "duct roof": 44.7,
+     "front base": 53.9
+    },
+    "underside_60_deck_air_40": {
+     "front covers": 55.4,
+     "rear covers and rims": 58.4,
+     "fan covers": 42.0,
+     "duct roof": 45.0,
+     "front base": 53.9
+    },
+    "underside_60_deck_air_50": {
+     "front covers": 55.4,
+     "rear covers and rims": 58.4,
+     "fan covers": 46.6,
+     "duct roof": 45.6,
+     "front base": 53.9
+    },
+    "underside_60_deck_air_60": {
+     "front covers": 55.4,
+     "rear covers and rims": 58.4,
+     "fan covers": 53.6,
+     "duct roof": 47.1,
+     "front base": 53.9
+    },
+    "underside_60_deck_air_70": {
+     "front covers": 55.4,
+     "rear covers and rims": 58.4,
+     "fan covers": 61.6,
+     "duct roof": 50.7,
+     "front base": 53.9
+    }
+   },
+   "fans_off_still_air": {
+    "underside_40_deck_air_30": {
+     "front covers": 38.3,
+     "rear covers and rims": 39.8,
+     "fan covers": 33.1,
+     "duct roof": 37.4,
+     "front base": 37.8
+    },
+    "underside_40_deck_air_40": {
+     "front covers": 38.3,
+     "rear covers and rims": 39.8,
+     "fan covers": 38.8,
+     "duct roof": 37.7,
+     "front base": 37.8
+    },
+    "underside_40_deck_air_50": {
+     "front covers": 38.3,
+     "rear covers and rims": 43.3,
+     "fan covers": 47.7,
+     "duct roof": 42.4,
+     "front base": 37.8
+    },
+    "underside_40_deck_air_60": {
+     "front covers": 38.3,
+     "rear covers and rims": 48.1,
+     "fan covers": 56.7,
+     "duct roof": 47.1,
+     "front base": 37.8
+    },
+    "underside_40_deck_air_70": {
+     "front covers": 38.3,
+     "rear covers and rims": 53.0,
+     "fan covers": 65.7,
+     "duct roof": 51.8,
+     "front base": 37.8
+    },
+    "underside_46.6_deck_air_30": {
+     "front covers": 44.2,
+     "rear covers and rims": 46.3,
+     "fan covers": 35.5,
+     "duct roof": 42.9,
+     "front base": 43.4
+    },
+    "underside_46.6_deck_air_40": {
+     "front covers": 44.2,
+     "rear covers and rims": 46.3,
+     "fan covers": 40.8,
+     "duct roof": 42.9,
+     "front base": 43.4
+    },
+    "underside_46.6_deck_air_50": {
+     "front covers": 44.2,
+     "rear covers and rims": 46.3,
+     "fan covers": 47.9,
+     "duct roof": 44.9,
+     "front base": 43.4
+    },
+    "underside_46.6_deck_air_60": {
+     "front covers": 44.2,
+     "rear covers and rims": 50.8,
+     "fan covers": 56.8,
+     "duct roof": 49.6,
+     "front base": 43.4
+    },
+    "underside_46.6_deck_air_70": {
+     "front covers": 44.2,
+     "rear covers and rims": 55.7,
+     "fan covers": 65.8,
+     "duct roof": 54.3,
+     "front base": 43.4
+    },
+    "underside_55_deck_air_30": {
+     "front covers": 51.6,
+     "rear covers and rims": 54.6,
+     "fan covers": 38.6,
+     "duct roof": 49.8,
+     "front base": 50.5
+    },
+    "underside_55_deck_air_40": {
+     "front covers": 51.6,
+     "rear covers and rims": 54.6,
+     "fan covers": 43.8,
+     "duct roof": 49.9,
+     "front base": 50.5
+    },
+    "underside_55_deck_air_50": {
+     "front covers": 51.6,
+     "rear covers and rims": 54.6,
+     "fan covers": 49.1,
+     "duct roof": 50.0,
+     "front base": 50.5
+    },
+    "underside_55_deck_air_60": {
+     "front covers": 51.6,
+     "rear covers and rims": 54.6,
+     "fan covers": 57.1,
+     "duct roof": 52.7,
+     "front base": 50.5
+    },
+    "underside_55_deck_air_70": {
+     "front covers": 51.6,
+     "rear covers and rims": 59.1,
+     "fan covers": 66.0,
+     "duct roof": 57.4,
+     "front base": 50.5
+    },
+    "underside_60_deck_air_30": {
+     "front covers": 56.0,
+     "rear covers and rims": 59.5,
+     "fan covers": 40.4,
+     "duct roof": 53.9,
+     "front base": 54.8
+    },
+    "underside_60_deck_air_40": {
+     "front covers": 56.0,
+     "rear covers and rims": 59.5,
+     "fan covers": 45.6,
+     "duct roof": 54.0,
+     "front base": 54.8
+    },
+    "underside_60_deck_air_50": {
+     "front covers": 56.0,
+     "rear covers and rims": 59.5,
+     "fan covers": 50.9,
+     "duct roof": 54.1,
+     "front base": 54.8
+    },
+    "underside_60_deck_air_60": {
+     "front covers": 56.0,
+     "rear covers and rims": 59.5,
+     "fan covers": 57.2,
+     "duct roof": 54.6,
+     "front base": 54.8
+    },
+    "underside_60_deck_air_70": {
+     "front covers": 56.0,
+     "rear covers and rims": 61.1,
+     "fan covers": 66.1,
+     "duct roof": 59.3,
+     "front base": 54.8
+    }
+   }
+  },
+  "percent_of_section_above_54C": {
+   "fans_on": {
+    "underside_40_deck_air_30": 0.0,
+    "underside_40_deck_air_40": 0.0,
+    "underside_40_deck_air_50": 0.0,
+    "underside_40_deck_air_60": 0.0,
+    "underside_40_deck_air_70": 0.7,
+    "underside_46.6_deck_air_30": 0.0,
+    "underside_46.6_deck_air_40": 0.0,
+    "underside_46.6_deck_air_50": 0.0,
+    "underside_46.6_deck_air_60": 0.0,
+    "underside_46.6_deck_air_70": 0.8,
+    "underside_55_deck_air_30": 0.0,
+    "underside_55_deck_air_40": 0.0,
+    "underside_55_deck_air_50": 0.0,
+    "underside_55_deck_air_60": 0.0,
+    "underside_55_deck_air_70": 0.8,
+    "underside_60_deck_air_30": 2.6,
+    "underside_60_deck_air_40": 2.6,
+    "underside_60_deck_air_50": 2.6,
+    "underside_60_deck_air_60": 2.6,
+    "underside_60_deck_air_70": 3.5
+   },
+   "fans_off_still_air": {
+    "underside_40_deck_air_30": 0.0,
+    "underside_40_deck_air_40": 0.0,
+    "underside_40_deck_air_50": 0.0,
+    "underside_40_deck_air_60": 2.1,
+    "underside_40_deck_air_70": 6.3,
+    "underside_46.6_deck_air_30": 0.0,
+    "underside_46.6_deck_air_40": 0.0,
+    "underside_46.6_deck_air_50": 0.0,
+    "underside_46.6_deck_air_60": 2.4,
+    "underside_46.6_deck_air_70": 6.7,
+    "underside_55_deck_air_30": 0.2,
+    "underside_55_deck_air_40": 0.2,
+    "underside_55_deck_air_50": 0.2,
+    "underside_55_deck_air_60": 3.2,
+    "underside_55_deck_air_70": 8.1,
+    "underside_60_deck_air_30": 7.9,
+    "underside_60_deck_air_40": 8.3,
+    "underside_60_deck_air_50": 8.9,
+    "underside_60_deck_air_60": 13.4,
+    "underside_60_deck_air_70": 18.9
+   }
+  },
+  "max_relative_heat_imbalance": 5.710606272788219e-13
+ },
+ "electronics": {
+  "ports_W": {
+   "USB-A 3.x (0.9 A)": 4.5,
+   "USB-C 1.5 A": 7.5,
+   "10 W charger or power bank": 10.0,
+   "USB-C 3 A": 15.0
+  },
+  "surge_factor": 2.0,
+  "fans": {
+   "fan_6V": {
+    "noise_4_fans_dBA": {
+     "shop": 14.0,
+     "cautious": 26.0
+    },
+    "shop": {
+     "fan_power_W": 2.4,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 3.0,
+       "input_A_at_5V": 0.6,
+       "surge_A_at_5V": 1.2,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.6,
+       "bay_air_C": 43.4,
+       "booster_spot_C": 58.4
+      },
+      "0.85": {
+       "input_W": 2.82,
+       "input_A_at_5V": 0.56,
+       "surge_A_at_5V": 1.13,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.42,
+       "bay_air_C": 40.3,
+       "booster_spot_C": 50.9
+      },
+      "0.90": {
+       "input_W": 2.67,
+       "input_A_at_5V": 0.53,
+       "surge_A_at_5V": 1.07,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.27,
+       "bay_air_C": 37.5,
+       "booster_spot_C": 44.2
+      },
+      "0.95": {
+       "input_W": 2.53,
+       "input_A_at_5V": 0.51,
+       "surge_A_at_5V": 1.01,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.13,
+       "bay_air_C": 35.0,
+       "booster_spot_C": 38.2
+      }
+     }
+    },
+    "cautious": {
+     "fan_power_W": 3.12,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 3.9,
+       "input_A_at_5V": 0.78,
+       "surge_A_at_5V": 1.56,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.78,
+       "bay_air_C": 46.6,
+       "booster_spot_C": 66.1
+      },
+      "0.85": {
+       "input_W": 3.67,
+       "input_A_at_5V": 0.73,
+       "surge_A_at_5V": 1.47,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.55,
+       "bay_air_C": 42.6,
+       "booster_spot_C": 56.3
+      },
+      "0.90": {
+       "input_W": 3.47,
+       "input_A_at_5V": 0.69,
+       "surge_A_at_5V": 1.39,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.35,
+       "bay_air_C": 39.0,
+       "booster_spot_C": 47.6
+      },
+      "0.95": {
+       "input_W": 3.28,
+       "input_A_at_5V": 0.66,
+       "surge_A_at_5V": 1.31,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.16,
+       "bay_air_C": 35.7,
+       "booster_spot_C": 39.8
+      }
+     }
+    }
+   },
+   "fan_9V": {
+    "noise_4_fans_dBA": {
+     "shop": 22.8,
+     "cautious": 34.8
+    },
+    "shop": {
+     "fan_power_W": 3.6,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 4.5,
+       "input_A_at_5V": 0.9,
+       "surge_A_at_5V": 1.8,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.9,
+       "bay_air_C": 48.6,
+       "booster_spot_C": 71.1
+      },
+      "0.85": {
+       "input_W": 4.24,
+       "input_A_at_5V": 0.85,
+       "surge_A_at_5V": 1.69,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.64,
+       "bay_air_C": 44.0,
+       "booster_spot_C": 59.9
+      },
+      "0.90": {
+       "input_W": 4.0,
+       "input_A_at_5V": 0.8,
+       "surge_A_at_5V": 1.6,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.4,
+       "bay_air_C": 39.9,
+       "booster_spot_C": 49.9
+      },
+      "0.95": {
+       "input_W": 3.79,
+       "input_A_at_5V": 0.76,
+       "surge_A_at_5V": 1.52,
+       "fits": {
+        "USB-A 3.x (0.9 A)": true,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.19,
+       "bay_air_C": 36.2,
+       "booster_spot_C": 40.9
+      }
+     }
+    },
+    "cautious": {
+     "fan_power_W": 4.68,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 5.85,
+       "input_A_at_5V": 1.17,
+       "surge_A_at_5V": 2.34,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 1.17,
+       "bay_air_C": 53.2,
+       "booster_spot_C": 82.5
+      },
+      "0.85": {
+       "input_W": 5.51,
+       "input_A_at_5V": 1.1,
+       "surge_A_at_5V": 2.2,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.83,
+       "bay_air_C": 47.4,
+       "booster_spot_C": 68.0
+      },
+      "0.90": {
+       "input_W": 5.2,
+       "input_A_at_5V": 1.04,
+       "surge_A_at_5V": 2.08,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.52,
+       "bay_air_C": 42.0,
+       "booster_spot_C": 55.0
+      },
+      "0.95": {
+       "input_W": 4.93,
+       "input_A_at_5V": 0.99,
+       "surge_A_at_5V": 1.97,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.25,
+       "bay_air_C": 37.2,
+       "booster_spot_C": 43.3
+      }
+     }
+    }
+   },
+   "fan_12V": {
+    "noise_4_fans_dBA": {
+     "shop": 29.0,
+     "cautious": 41.0
+    },
+    "shop": {
+     "fan_power_W": 4.8,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 6.0,
+       "input_A_at_5V": 1.2,
+       "surge_A_at_5V": 2.4,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 1.2,
+       "bay_air_C": 53.8,
+       "booster_spot_C": 83.8
+      },
+      "0.85": {
+       "input_W": 5.65,
+       "input_A_at_5V": 1.13,
+       "surge_A_at_5V": 2.26,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.85,
+       "bay_air_C": 47.7,
+       "booster_spot_C": 68.9
+      },
+      "0.90": {
+       "input_W": 5.33,
+       "input_A_at_5V": 1.07,
+       "surge_A_at_5V": 2.13,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.53,
+       "bay_air_C": 42.3,
+       "booster_spot_C": 55.6
+      },
+      "0.95": {
+       "input_W": 5.05,
+       "input_A_at_5V": 1.01,
+       "surge_A_at_5V": 2.02,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.25,
+       "bay_air_C": 37.3,
+       "booster_spot_C": 43.6
+      }
+     }
+    },
+    "cautious": {
+     "fan_power_W": 6.24,
+     "by_efficiency": {
+      "0.80": {
+       "input_W": 7.8,
+       "input_A_at_5V": 1.56,
+       "surge_A_at_5V": 3.12,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": false,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 1.56,
+       "bay_air_C": 59.8,
+       "booster_spot_C": 98.8
+      },
+      "0.85": {
+       "input_W": 7.34,
+       "input_A_at_5V": 1.47,
+       "surge_A_at_5V": 2.94,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 1.1,
+       "bay_air_C": 52.1,
+       "booster_spot_C": 79.6
+      },
+      "0.90": {
+       "input_W": 6.93,
+       "input_A_at_5V": 1.39,
+       "surge_A_at_5V": 2.77,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.69,
+       "bay_air_C": 45.1,
+       "booster_spot_C": 62.4
+      },
+      "0.95": {
+       "input_W": 6.57,
+       "input_A_at_5V": 1.31,
+       "surge_A_at_5V": 2.63,
+       "fits": {
+        "USB-A 3.x (0.9 A)": false,
+        "USB-C 1.5 A": true,
+        "10 W charger or power bank": true,
+        "USB-C 3 A": true
+       },
+       "booster_loss_W": 0.33,
+       "bay_air_C": 38.6,
+       "booster_spot_C": 46.9
+      }
+     }
+    }
+   }
+  }
+ }
+}

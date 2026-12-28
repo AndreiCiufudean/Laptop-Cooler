@@ -1,0 +1,145 @@
+{
+ "walls": {
+  "Rear Left Base": {
+   "p1_mm": 0.86,
+   "median_mm": 6.98,
+   "area_share_under_1mm": 0.0155
+  },
+  "Rear Right Base": {
+   "p1_mm": 1.04,
+   "median_mm": 10.0,
+   "area_share_under_1mm": 0.0097
+  },
+  "Front Left Base": {
+   "p1_mm": 2.5,
+   "median_mm": 5.8,
+   "area_share_under_1mm": 0.0006
+  },
+  "Front Right Base": {
+   "p1_mm": 2.5,
+   "median_mm": 5.79,
+   "area_share_under_1mm": 0.0001
+  },
+  "Rear Left Cover": {
+   "p1_mm": 1.06,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0059
+  },
+  "Rear Right Cover": {
+   "p1_mm": 1.14,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0054
+  },
+  "Rear Fan Left Cover": {
+   "p1_mm": 1.2,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0001
+  },
+  "Rear Fan Right Cover": {
+   "p1_mm": 1.2,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0001
+  },
+  "Front Left Cover": {
+   "p1_mm": 1.26,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0013
+  },
+  "Front Right Cover": {
+   "p1_mm": 1.0,
+   "median_mm": 2.5,
+   "area_share_under_1mm": 0.0019
+  }
+ },
+ "vanes": {
+  "Rear Left Base": [
+   {
+    "x_range": [
+     -118,
+     -96
+    ],
+    "max_thickness_mm": 3.43,
+    "tail_thinner_than_one_line_mm": 5.3,
+    "tail_thinner_than_two_lines_mm": 11.0
+   },
+   {
+    "x_range": [
+     -122,
+     -116
+    ],
+    "max_thickness_mm": 3.03,
+    "tail_thinner_than_one_line_mm": 4.2,
+    "tail_thinner_than_two_lines_mm": 9.3
+   },
+   {
+    "x_range": [
+     -69,
+     -47
+    ],
+    "max_thickness_mm": 3.28,
+    "tail_thinner_than_one_line_mm": 2.7,
+    "tail_thinner_than_two_lines_mm": 5.7
+   },
+   {
+    "x_range": [
+     -78,
+     -65
+    ],
+    "max_thickness_mm": 2.93,
+    "tail_thinner_than_one_line_mm": 3.7,
+    "tail_thinner_than_two_lines_mm": 7.9
+   }
+  ],
+  "Rear Right Base": [
+   {
+    "x_range": [
+     44,
+     65
+    ],
+    "max_thickness_mm": 2.85,
+    "tail_thinner_than_one_line_mm": 3.8,
+    "tail_thinner_than_two_lines_mm": 8.1
+   },
+   {
+    "x_range": [
+     97,
+     109
+    ],
+    "max_thickness_mm": 3.25,
+    "tail_thinner_than_one_line_mm": 3.4,
+    "tail_thinner_than_two_lines_mm": 7.2
+   },
+   {
+    "x_range": [
+     115,
+     122
+    ],
+    "max_thickness_mm": 3.53,
+    "tail_thinner_than_one_line_mm": 3.3,
+    "tail_thinner_than_two_lines_mm": 6.9
+   },
+   {
+    "x_range": [
+     67,
+     76
+    ],
+    "max_thickness_mm": 3.68,
+    "tail_thinner_than_one_line_mm": 2.4,
+    "tail_thinner_than_two_lines_mm": 5.2
+   }
+  ]
+ },
+ "printed_mass_kg": {
+  "Rear Left Base": 0.24,
+  "Rear Right Base": 0.257,
+  "Front Left Base": 0.092,
+  "Front Right Base": 0.091,
+  "Rear Left Cover": 0.045,
+  "Rear Right Cover": 0.045,
+  "Rear Fan Left Cover": 0.029,
+  "Rear Fan Right Cover": 0.028,
+  "Front Left Cover": 0.055,
+  "Front Right Cover": 0.055,
+  "total": 0.937
+ }
+}

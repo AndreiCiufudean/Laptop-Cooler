@@ -1,0 +1,111 @@
+{
+ "status": "final",
+ "fan_6V": {
+  "q_left_m3s": 0.0014184220636266512,
+  "q_right_m3s": 0.001418503324016265,
+  "dp_pa": 0.9202291296047153
+ },
+ "fan_9V": {
+  "q_left_m3s": 0.0021276330954399765,
+  "q_right_m3s": 0.0021277549860243975,
+  "dp_pa": 2.070515541610609
+ },
+ "fan_12V": {
+  "q_left_m3s": 0.0028368441272533023,
+  "q_right_m3s": 0.00283700664803253,
+  "dp_pa": 3.680916518418861
+ },
+ "system_curve_k_left": 457388.26759592904,
+ "system_curve_k_right": 446033.73655327025,
+ "system_curve_k_total_pressure_left": 3513547.8749829275,
+ "system_curve_k_total_pressure_right": 3501497.509883178,
+ "recirculation_fraction": 1.1931592743410288e-05,
+ "recirculation_by_variant": {
+  "base": 1.1931592743410288e-05,
+  "rear_half": 0.37846140032873876,
+  "rear_half_barrier_40mm": 0.0030556496655699847,
+  "side_flow_x1.6": 8.204303130686569e-07,
+  "side_laptop_back_15mm": 9.940094924828661e-06
+ },
+ "back_pressure_sweep_m3s": {
+  "fan_6V": {
+   "-20Pa": {
+    "left": 0.0019438937996888745,
+    "right": 0.0019440051639799285
+   },
+   "-10Pa": {
+    "left": 0.0017015646116224528,
+    "right": 0.0017016620930469454
+   },
+   "+0Pa": {
+    "left": 0.0014184220636266512,
+    "right": 0.001418503324016265
+   },
+   "+10Pa": {
+    "left": 0.0010623183014708474,
+    "right": 0.0010623791609295976
+   },
+   "+20Pa": {
+    "left": 0.0004950951390358472,
+    "right": 0.0004951235026836821
+   },
+   "+40Pa": {
+    "left": 0.0,
+    "right": 0.0
+   }
+  },
+  "fan_9V": {
+   "-20Pa": {
+    "left": 0.0025087097366370344,
+    "right": 0.0025088534588307704
+   },
+   "-10Pa": {
+    "left": 0.0023259887286387433,
+    "right": 0.002326121982876092
+   },
+   "+0Pa": {
+    "left": 0.0021276330954399765,
+    "right": 0.0021277549860243975
+   },
+   "+10Pa": {
+    "left": 0.001908774898165972,
+    "right": 0.0019088842505201745
+   },
+   "+20Pa": {
+    "left": 0.001661330982954792,
+    "right": 0.0016614261594233583
+   },
+   "+40Pa": {
+    "left": 0.00099660357266045,
+    "right": 0.0009966606673691984
+   }
+  },
+  "fan_12V": {
+   "-20Pa": {
+    "left": 0.0031328080943807445,
+    "right": 0.00313298757072482
+   },
+   "-10Pa": {
+    "left": 0.0029884921916034065,
+    "right": 0.0029886634001922148
+   },
+   "+0Pa": {
+    "left": 0.0028368441272533023,
+    "right": 0.00283700664803253
+   },
+   "+10Pa": {
+    "left": 0.002676617945353533,
+    "right": 0.0026767712868889368
+   },
+   "+20Pa": {
+    "left": 0.002506168918577833,
+    "right": 0.0025063124952099123
+   },
+   "+40Pa": {
+    "left": 0.002124636602941695,
+    "right": 0.002124758321859195
+   }
+  }
+ },
+ "notes": "dp and k are static pressure at the blower mouths above ambient, k on total duct flow (Pa per (m3/s)^2). It is close to zero, so the blowers run near their free-air flow. That is an upper bound: the fit between blower outlet and mouth, and real blower tolerance, are not included. recirculation_fraction = share of the blower intake air that is laptop exhaust; laptop exhaust flow is a placeholder. base and side_* = exhaust to the sides only; rear_half* = half of it leaving at the back of the laptop."
+}

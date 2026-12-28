@@ -1,0 +1,12 @@
+numpy
+scipy
+matplotlib
+trimesh
+manifold3d
+shapely
+rtree
+networkx
+gmsh
+meshio
+pyvista
+pytetwild   # stress only
