@@ -12,8 +12,11 @@ import sys
 import time
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 import foam
+
+MOUTHS = __import__("01_geometry").MOUTHS
 
 AVG = 200
 RHO = 1.184
@@ -38,6 +41,57 @@ CASES = {
     "left_coarse_high": ("left", 2.0, 2.2e-3, 2.2e-3, 400),
     "left_coarse_dead2": ("left", 2.0, 1.5e-3, None, 400),
 }
+# Runs with a blower-like inlet instead of a straight, even one: see blower_profile().
+# name: (lean of the air in degrees, + = towards the scroll's outer wall; fast side)
+BLOWER = {}
+for _side in ("left", "right"):
+    for _tag, _lean in (("0", 0), ("p15", 15), ("m15", -15)):
+        CASES[f"{_side}_blower_{_tag}"] = (_side, 1.4, 1.1e-3, 1.1e-3, 500)
+        BLOWER[f"{_side}_blower_{_tag}"] = (_lean, "outer")
+for _name, _geometry, _cell, _fast in (("flipped", "left", 1.4, "inner"),    # fast side swapped
+                                       ("novanes", "left_novanes", 1.4, "outer"),
+                                       ("fine", "left", 1.1, "outer"),
+                                       ("grille", "left", 1.4, "outer")):
+    CASES[f"left_blower_{_name}"] = (_geometry, _cell, 1.1e-3, 1.1e-3, 500)
+    BLOWER[f"left_blower_{_name}"] = (0, _fast)
+SWIRL = 0.2      # peak cross-flow of the vortex pair / mean speed [PLACEHOLDER]
+
+
+def blower_profile(s, h):
+    """Speed through a 5015 outlet relative to its mean, before normalising.
+
+    s: 0 at the scroll's outer wall, 1 at the tongue. h: 0 at the floor, 1 at the roof.
+    Published work on a blower of the same class (64 blades, 20 x 20 mm outlet, 5000 rpm,
+    https://doi.org/10.3390/en16237864) finds a C-shaped fast zone, and jet measurements
+    (https://pubs.aip.org/aip/pof/article-abstract/33/6/065126/1065719/Particle-image-velocimetry-and-constant) a vortex pair and a jet that leaves at an angle.
+    No usable numbers could be read from either, so the strength here is a PLACEHOLDER:
+    fast along the outer wall, floor and roof, slow in the middle of the tongue side."""
+    ramp = 1.7 - 1.4 * s
+    arms = 0.5 * s * np.abs(2 * h - 1) ** 2
+    return np.clip(ramp + arms, 0.1, None)
+
+
+def blower_inlet(mesh, name, i, q):
+    """Velocity on every face of mouth i, scaled to the flow q. Returns (n, 3) in m/s."""
+    lean, fast = BLOWER[name]
+    side = name.split("_")[0]
+    c, sf = foam.patch_faces(mesh, f"in{i}")            # centres (m), area vectors (outwards)
+    a, b = (np.array(p, float) for p in MOUTHS[side][i - 1])
+    # In all four pockets the mouth sits at the same corner of the 50 mm blower face, so the
+    # scroll's outer wall is at the first mouth point. See README.
+    t = (b - a) / np.linalg.norm(b - a)
+    s = np.clip(((c[:, :2] * 1e3 - a) @ t) / np.linalg.norm(b - a), 0, 1)
+    h = np.clip((c[:, 2] * 1e3 - 2.5) / 12.5, 0, 1)
+    area = np.linalg.norm(sf, axis=1)
+    n = -sf.sum(0) / np.linalg.norm(sf.sum(0))          # into the duct
+    w = blower_profile(1 - s if fast == "inner" else s, h)
+    w *= q / (w * (-sf @ n)).sum()
+    t3, up = np.r_[t, 0.0], np.array([0.0, 0.0, 1.0])
+    mean = q / area.sum()
+    vs = -np.tan(np.radians(lean)) * w + SWIRL * mean * np.sin(np.pi * s) * np.cos(2 * np.pi * h)
+    vh = -SWIRL * mean * 0.5 * np.cos(np.pi * s) * np.sin(2 * np.pi * h)
+    u = w[:, None] * n + vs[:, None] * t3 + vh[:, None] * up
+    return u * (q / -(u * sf).sum())
 
 
 def fields(case, q):
@@ -98,14 +152,32 @@ def solve(name):
     foam.put(case, "constant/turbulenceProperties",
              "simulationType RAS; RAS { RASModel kOmegaSST; turbulence on; printCoeffs off; }")
     fields(case, (q1, q2))
+    if name in BLOWER:
+        f = case / "0/U"
+        text = f.read_text()
+        for i, q in ((1, q1), (2, q2)):
+            u = blower_inlet(mesh, name, i, q)
+            rows = "\n".join(f"({x:.6g} {y:.6g} {z:.6g})" for x, y, z in u)
+            old = f"in{i} {{ type flowRateInletVelocity; volumetricFlowRate {q}; value uniform (0 0 0); }}"
+            assert old in text
+            text = text.replace(old, f"in{i} {{ type fixedValue; value nonuniform List<vector> {len(u)} (\n{rows}\n); }}")
+        f.write_text(text)
     if name.endswith("grille"):
         add_grille(case)
     t = time.time()
-    foam.run(case, ["potentialFoam"], "log.potential")
+    # All cases start from still air. (potentialFoam's starting field made the runs with a
+    # blower-like inlet diverge, and had no effect on the others.)
     foam.run(case, ["simpleFoam"], "log.simple")
     r = dict(case=name, geometry=variant, cell_mm=cell, cells=foam.cells(mesh)[0],
              iterations=n, wall_time_s=round(time.time() - t))
     _, patches, hist = foam.read_snapshots(case)
+    if name in BLOWER:        # the solver must have used the profile on the right faces
+        for i, q in ((1, q1), (2, q2)):
+            want = blower_inlet(mesh, name, i, q)
+            c = patches[f"in{i}"]
+            near = cKDTree(foam.patch_faces(mesh, f"in{i}")[0]).query(c.cell_centers().points)[1]
+            err = np.abs(want[near] - np.asarray(c.cell_data["U"])).max()
+            r[f"profile_error_{i}"] = float(err)
     for p in ("in1", "in2", "outlet"):
         c = patches[p].cell_data
         un = (c["U"] * c["Normals"]).sum(1)      # normals point out of the air volume

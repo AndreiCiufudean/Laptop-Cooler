@@ -25,6 +25,7 @@ python3 04_postprocess.py                   # results/*.json and *.png
 | `results/airflow_results.json` | every CFD run, outlet quality, passage split, back-pressure sweep |
 | `results/summary.json` | operating flows used by the heat test |
 | `results/duct_flow.png` | speed in the ducts and at the outlets |
+| `results/blower_inlet_flow.png`, `blower_inlet_split.png` | even inlet against a blower-like one |
 | `results/operating_points.png` | duct flow against laptop back-pressure |
 | `results/recirculation.png` | exhaust air travelling over the fan grilles |
 
@@ -34,9 +35,14 @@ python3 04_postprocess.py                   # results/*.json and *.png
   similar 5015 blower and then to 9 V (see `../common/params.py`).
 - `left_9v` and `right_9v` set the operating point. The other cases use 1.4 times that
   flow for comparisons; the outlet pattern hardly changes with flow.
-- Air enters each mouth evenly with 10 % turbulence. A real blower outlet is uneven.
-- All cases except `left_grille` let the hexagonal outlet open to still air.
-  `left_grille` adds the resistance of a 40 % open vent grille, a stand-in for the laptop's own.
+- Most cases let air enter each mouth evenly with 10 % turbulence. The `*_blower_*` cases use a
+  profile like a real 5015 instead: 1.6 times the mean speed along the scroll's outer wall, a slow
+  zone on the tongue side, a vortex pair, and a lean of 0 or 15° towards (`p15`) or away from (`m15`)
+  the outer wall. `flipped` swaps the fast side. The strength of all this is an estimate.
+- The scroll direction comes from the CAD: in all four pockets the mouth sits at the same corner of the
+  50 mm blower face, and the outer wall of a 5015 runs along that corner.
+- All cases except the `*_grille` ones let the hexagonal outlet open to still air. Those add
+  the resistance of a 40 % open vent grille, a stand-in for the laptop's own.
 - A uniform laptop back-pressure or suction shifts the blower's operating point but not
   the flow pattern, so the sweep is worked out from the blower curve instead of new CFD.
 - Exhaust test: laptop display along the joint between big and small top panels, exhaust to

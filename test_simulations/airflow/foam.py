@@ -128,6 +128,39 @@ mergeTolerance 1e-6;
     return case
 
 
+def patch_faces(mesh, patch):
+    """Centres and outward area vectors of a patch, in OpenFOAM's own face order."""
+    d = mesh / "constant/polyMesh"
+    m = re.search(patch + r"\s*\{[^}]*?nFaces\s+(\d+);\s*startFace\s+(\d+);", (d / "boundary").read_text())
+    n, start = int(m.group(1)), int(m.group(2))
+
+    def lists(path):
+        raw = path.read_bytes()
+        pos = raw.index(b"// * *")
+        while m := re.compile(rb"\s(\d+)\s*\(").search(raw, pos):
+            yield raw, int(m.group(1)), m.end()
+            pos = m.end() + (yield)
+
+    raw, count, at = next(lists(d / "points"))
+    pts = np.frombuffer(raw, "<f8", 3 * count, at).reshape(-1, 3)
+    # Binary compact face list: offsets, then vertex labels
+    g = lists(d / "faces")
+    raw, count, at = next(g)
+    off = np.frombuffer(raw, "<i4", count, at)
+    next(g)
+    raw, count, at = g.send(4 * len(off))
+    lab = np.frombuffer(raw, "<i4", count, at)
+    centres, areas = np.empty((n, 3)), np.empty((n, 3))
+    for k in range(n):
+        p = pts[lab[off[start + k]:off[start + k + 1]]]
+        o = p.mean(0)
+        tri = 0.5 * np.cross(p - o, np.roll(p, -1, axis=0) - o)
+        areas[k] = tri.sum(0)
+        w = np.linalg.norm(tri, axis=1)
+        centres[k] = ((p + np.roll(p, -1, axis=0) + o) / 3 * w[:, None]).sum(0) / w.sum()
+    return centres, areas
+
+
 def cells(case):
     t = (case / "log.checkMesh").read_text()
     ok = "Mesh OK" in t

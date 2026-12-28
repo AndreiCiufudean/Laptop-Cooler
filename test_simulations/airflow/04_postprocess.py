@@ -87,10 +87,9 @@ def operating(ks, name, pb=0.0):
     return total
 
 
-def plots(info):
-    names = [n for n in ("left_9v", "right_9v", "left_novanes") if (foam.ROOT / f"run_{n}").exists()]
-    titles = {"left_9v": "Left duct at 9 V", "right_9v": "Right duct at 9 V",
-              "left_novanes": "Left duct without vanes, 1.4x flow"}
+def draw_ducts(titles, path):
+    """Speed in the tunnels and at the outlet, one column per run. titles: {run: title}."""
+    names = [n for n in titles if (foam.ROOT / f"run_{n}").exists()]
     fig, ax = plt.subplots(2, len(names), figsize=(6.2 * len(names), 9), squeeze=False,
                            gridspec_kw=dict(height_ratios=[1.5, 1]))
     for j, n in enumerate(names):
@@ -119,7 +118,40 @@ def plots(info):
                      xlabel="x (mm)", ylabel="y (mm)")
         fig.colorbar(im, ax=ax[1, j])
     fig.tight_layout()
-    fig.savefig(RES / "duct_flow.png", dpi=110)
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+BLOWER_CASES = [f"{side}_blower_{t}" for side in ("left", "right") for t in ("0", "p15", "m15")]
+
+
+def blower_plots(out):
+    """Blower-like inlet against the straight, even one."""
+    draw_ducts({"left_9v": "Left, even inlet", "left_blower_0": "Left, blower-like inlet",
+                "right_9v": "Right, even inlet", "right_blower_0": "Right, blower-like inlet"},
+               RES / "blower_inlet_flow.png")
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True)
+    for a, side in zip(ax, ("left", "right")):
+        real = 100 * np.array([[p["share"] for p in out["passages"][n]] for n in BLOWER_CASES if n.startswith(side)])
+        even = [100 * p["share"] for p in out["passages"][f"{side}_9v"]]
+        x = np.arange(1, 7)
+        a.vlines(x, real.min(0), real.max(0), color="#2a78d6", lw=7, alpha=.35, label="Blower-like, lean -15 to +15 deg")
+        a.plot(x, real[0], "o", color="#2a78d6", label="Blower-like, no lean")
+        a.plot(x, even, "x", color="#d03b3b", ms=9, mew=2, label="Even inlet")
+        a.axhline(100 / 6, color="k", lw=.7, ls="--")
+        a.set(title=f"{side.capitalize()} duct", xlabel="Passage, from left to right", xticks=x)
+        a.grid(alpha=.25)
+    ax[0].set_ylabel("Share of the duct's air (%). Dashed: even split")
+    ax[0].set_ylim(0)
+    ax[0].legend(frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(RES / "blower_inlet_split.png", dpi=120)
+    plt.close(fig)
+
+
+def plots(info):
+    draw_ducts({"left_9v": "Left duct at 9 V", "right_9v": "Right duct at 9 V",
+                "left_novanes": "Left duct without vanes, 1.4x flow"}, RES / "duct_flow.png")
 
     fig, ax = plt.subplots(figsize=(7, 4.6))
     pb = np.linspace(-20, 150, 200)
@@ -178,6 +210,11 @@ def main():
         kt = [float(((x["pt_in1_pa"] + x["pt_in2_pa"]) / 2) / (2 * qq) ** 2) for x, qq in zip(r, q)]
         out[f"k_total_{side}"] = kt
     out["ks_static_per_blower"] = ks
+    # The same with a blower-like inlet, to see whether the operating point moves
+    done = [n for n in BLOWER_CASES if n in runs]
+    out["blower_inlet_flow_change_percent"] = {
+        n: {f: 100 * (operating([runs[n][f"p_in{i}_pa"] / abs(runs[n][f"q_in{i}"]) ** 2 for i in (1, 2)], f)
+                      / operating(ks[n.split("_")[0]], f) - 1) for f in FANS} for n in done}
     table = {}
     for n in FANS:
         table[n] = {f"{pb:+d}Pa": dict(left=operating(ks["left"], n, pb), right=operating(ks["right"], n, pb))
@@ -207,6 +244,8 @@ def main():
                   "leaving at the back of the laptop.")
     (RES / "summary.json").write_text(json.dumps(s, indent=1))
     plots(dict(ks=ks))
+    if len(done) == len(BLOWER_CASES):
+        blower_plots(out)
     recirc_plot()
     print(json.dumps(s, indent=1))
 
