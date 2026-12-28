@@ -1,0 +1,70 @@
+{
+ "reference_moment_Nmm": 1000.0,
+ "arm_mm": 128.4334312163906,
+ "nodes": 101102,
+ "layer_axis": "x",
+ "note": "moment per half (left side, two bolts)",
+ "standing_on_corner_feet": {
+  "max_deflection_mm": 2.1908251081529193,
+  "max_principal_MPa": 7.347637802049916,
+  "max_principal_at": [
+   -28.8,
+   -4.5,
+   4.6
+  ],
+  "max_across_layers_MPa": 3.289844156190983,
+  "max_across_layers_at": [
+   -29.9,
+   5.0,
+   6.3
+  ],
+  "p99_9_principal_MPa": 4.482829593557319,
+  "max_von_mises_MPa": 7.862142632959814,
+  "bolt_force_N": [
+   [
+    -4.78,
+    15.97,
+    1.84
+   ],
+   [
+    4.78,
+    49.01,
+    6.03
+   ]
+  ],
+  "front_edge_travel_mm": 2.148327,
+  "not_settled": 1
+ },
+ "held_by_rear_edge": {
+  "max_deflection_mm": 2.655162115094272,
+  "max_principal_MPa": 20.51579839447362,
+  "max_principal_at": [
+   -29.8,
+   -1.9,
+   13.2
+  ],
+  "max_across_layers_MPa": 10.053778496571839,
+  "max_across_layers_at": [
+   -29.8,
+   -1.9,
+   13.2
+  ],
+  "p99_9_principal_MPa": 8.730716656770932,
+  "max_von_mises_MPa": 12.592409480040432,
+  "bolt_force_N": [
+   [
+    13.51,
+    23.3,
+    7.79
+   ],
+   [
+    -13.51,
+    58.39,
+    21.99
+   ]
+  ],
+  "front_edge_travel_mm": 2.598453,
+  "not_settled": 1
+ },
+ "seconds": 1401
+}

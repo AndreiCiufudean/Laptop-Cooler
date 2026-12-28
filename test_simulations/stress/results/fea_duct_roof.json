@@ -1,0 +1,92 @@
+{
+ "reference_load_N": 100.0,
+ "nodes": 110034,
+ "layer_axis": "z",
+ "patches": [
+  {
+   "max_deflection_mm": 0.1405757344068659,
+   "max_principal_MPa": 7.075741996999883,
+   "max_principal_at": [
+    -83.2,
+    92.6,
+    15.7
+   ],
+   "max_across_layers_MPa": 6.519955003369943,
+   "max_across_layers_at": [
+    -83.2,
+    92.6,
+    15.7
+   ],
+   "p99_9_principal_MPa": 4.181079961294018,
+   "max_von_mises_MPa": 25.597189276092816,
+   "at": [
+    -83,
+    86
+   ]
+  },
+  {
+   "max_deflection_mm": 0.015750700724054642,
+   "max_principal_MPa": 1.1182240500945884,
+   "max_principal_at": [
+    -62.3,
+    85.5,
+    18.3
+   ],
+   "max_across_layers_MPa": 0.611737789065641,
+   "max_across_layers_at": [
+    -55.8,
+    106.1,
+    15.7
+   ],
+   "p99_9_principal_MPa": 0.8606449746691808,
+   "max_von_mises_MPa": 7.213109019879912,
+   "at": [
+    -60,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.019256716582572664,
+   "max_principal_MPa": 1.4820380490359137,
+   "max_principal_at": [
+    -124.7,
+    87.3,
+    17.8
+   ],
+   "max_across_layers_MPa": 0.798514277269586,
+   "max_across_layers_at": [
+    -117.3,
+    80.3,
+    7.4
+   ],
+   "p99_9_principal_MPa": 1.0106049855659902,
+   "max_von_mises_MPa": 4.327120684576714,
+   "at": [
+    -125,
+    100
+   ]
+  },
+  {
+   "max_deflection_mm": 0.010141868362612052,
+   "max_principal_MPa": 0.9673594703963095,
+   "max_principal_at": [
+    -77.6,
+    135.5,
+    15.8
+   ],
+   "max_across_layers_MPa": 0.4858492041031828,
+   "max_across_layers_at": [
+    -81.1,
+    137.0,
+    15.0
+   ],
+   "p99_9_principal_MPa": 0.6827934500086899,
+   "max_von_mises_MPa": 2.565498498863592,
+   "at": [
+    -83,
+    140
+   ]
+  }
+ ],
+ "seconds": 232
+}

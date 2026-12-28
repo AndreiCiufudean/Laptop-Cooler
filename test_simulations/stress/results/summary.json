@@ -1,0 +1,535 @@
+{
+ "assumptions": {
+  "strength_in_layer_MPa": 39.0,
+  "strength_across_layers_MPa": 35.0,
+  "stiffness_and_strength_kept_vs_temperature": {
+   "25": 1.0,
+   "40": 0.82,
+   "50": 0.69,
+   "55": 0.47,
+   "60": 0.25
+  },
+  "creep_multiplier_1_week": 1.79,
+  "creep_multiplier_1_year_extrapolated": 2.29,
+  "E_MPa": 2160,
+  "palms_N": 40.0,
+  "lean_N": 200.0
+ },
+ "covers": {
+  "front_cover": {
+   "worst_foot_position_xy": [
+    -170,
+    -70
+   ],
+   "layer_axis": "y",
+   "across_layer_share_of_peak_stress": 0.99,
+   "cases": {
+    "laptop, 4 feet": {
+     "load_N": 5.5,
+     "deflection_mm": 0.36,
+     "stress_MPa": 2.0,
+     "stress_across_layers_MPa": 2.0,
+     "safety_factor": {
+      "25 C": 17.45,
+      "40 C": 14.25,
+      "50 C": 11.98,
+      "55 C": 8.17,
+      "60 C": 4.36
+     }
+    },
+    "laptop rocking on 2 feet": {
+     "load_N": 11.0,
+     "deflection_mm": 0.71,
+     "stress_MPa": 4.1,
+     "stress_across_layers_MPa": 4.0,
+     "safety_factor": {
+      "25 C": 8.73,
+      "40 C": 7.12,
+      "50 C": 5.99,
+      "55 C": 4.09,
+      "60 C": 2.18
+     }
+    },
+    "laptop + palms, front foot": {
+     "load_N": 25.5,
+     "deflection_mm": 1.64,
+     "stress_MPa": 9.4,
+     "stress_across_layers_MPa": 9.3,
+     "safety_factor": {
+      "25 C": 3.77,
+      "40 C": 3.08,
+      "50 C": 2.59,
+      "55 C": 1.77,
+      "60 C": 0.94
+     }
+    },
+    "200 N lean through 2 front feet": {
+     "load_N": 105.5,
+     "deflection_mm": 6.79,
+     "stress_MPa": 38.8,
+     "stress_across_layers_MPa": 38.4,
+     "safety_factor": {
+      "25 C": 0.91,
+      "40 C": 0.75,
+      "50 C": 0.63,
+      "55 C": 0.43,
+      "60 C": 0.23
+     }
+    },
+    "200 N hand on bare cover": {
+     "load_N": 200.0,
+     "deflection_mm": 12.15,
+     "stress_MPa": 68.3,
+     "stress_across_layers_MPa": 67.6,
+     "safety_factor": {
+      "25 C": 0.52,
+      "40 C": 0.42,
+      "50 C": 0.36,
+      "55 C": 0.24,
+      "60 C": 0.13
+     }
+    }
+   },
+   "creep_sag_laptop_only_mm": {
+    "now": 0.36,
+    "1 week 20 C": 0.64,
+    "1 year 20 C": 0.81,
+    "1 year 50 C (rough, at least)": 1.19
+   },
+   "200 N hand, large-deflection solve": {
+    "load_N": 200.0,
+    "deflection_mm": 8.79,
+    "stress_MPa": 57.0,
+    "stress_across_layers_MPa": 56.6,
+    "safety_factor": {
+     "25 C": 0.62,
+     "40 C": 0.51,
+     "50 C": 0.42,
+     "55 C": 0.29,
+     "60 C": 0.15
+    }
+   }
+  },
+  "rear_cover": {
+   "worst_foot_position_xy": [
+    -172,
+    40
+   ],
+   "layer_axis": "x",
+   "across_layer_share_of_peak_stress": 0.64,
+   "cases": {
+    "laptop, 4 feet": {
+     "load_N": 5.5,
+     "deflection_mm": 0.03,
+     "stress_MPa": 0.7,
+     "stress_across_layers_MPa": 0.6,
+     "safety_factor": {
+      "25 C": 56.91,
+      "40 C": 46.46,
+      "50 C": 39.06,
+      "55 C": 26.64,
+      "60 C": 14.23
+     }
+    },
+    "laptop rocking on 2 feet": {
+     "load_N": 11.0,
+     "deflection_mm": 0.06,
+     "stress_MPa": 1.4,
+     "stress_across_layers_MPa": 1.2,
+     "safety_factor": {
+      "25 C": 28.45,
+      "40 C": 23.23,
+      "50 C": 19.53,
+      "55 C": 13.32,
+      "60 C": 7.11
+     }
+    },
+    "laptop + palms, front foot": {
+     "load_N": 25.5,
+     "deflection_mm": 0.13,
+     "stress_MPa": 3.2,
+     "stress_across_layers_MPa": 2.8,
+     "safety_factor": {
+      "25 C": 12.31,
+      "40 C": 10.05,
+      "50 C": 8.45,
+      "55 C": 5.76,
+      "60 C": 3.08
+     }
+    },
+    "200 N lean through 2 front feet": {
+     "load_N": 105.5,
+     "deflection_mm": 0.54,
+     "stress_MPa": 13.1,
+     "stress_across_layers_MPa": 11.5,
+     "safety_factor": {
+      "25 C": 2.98,
+      "40 C": 2.43,
+      "50 C": 2.04,
+      "55 C": 1.39,
+      "60 C": 0.74
+     }
+    },
+    "200 N hand on bare cover": {
+     "load_N": 200.0,
+     "deflection_mm": 0.15,
+     "stress_MPa": 13.3,
+     "stress_across_layers_MPa": 11.9,
+     "safety_factor": {
+      "25 C": 2.93,
+      "40 C": 2.39,
+      "50 C": 2.01,
+      "55 C": 1.37,
+      "60 C": 0.73
+     }
+    }
+   },
+   "creep_sag_laptop_only_mm": {
+    "now": 0.03,
+    "1 week 20 C": 0.05,
+    "1 year 20 C": 0.06,
+    "1 year 50 C (rough, at least)": 0.09
+   }
+  },
+  "fan_cover_left": {
+   "worst_foot_position_xy": [
+    -60,
+    190
+   ],
+   "layer_axis": "x",
+   "across_layer_share_of_peak_stress": 0.54,
+   "cases": {
+    "laptop, 4 feet": {
+     "load_N": 5.5,
+     "deflection_mm": 0.49,
+     "stress_MPa": 12.7,
+     "stress_across_layers_MPa": 6.9,
+     "safety_factor": {
+      "25 C": 3.06,
+      "40 C": 2.5,
+      "50 C": 2.1,
+      "55 C": 1.43,
+      "60 C": 0.77
+     }
+    },
+    "laptop rocking on 2 feet": {
+     "load_N": 11.0,
+     "deflection_mm": 0.97,
+     "stress_MPa": 25.5,
+     "stress_across_layers_MPa": 13.8,
+     "safety_factor": {
+      "25 C": 1.53,
+      "40 C": 1.25,
+      "50 C": 1.05,
+      "55 C": 0.72,
+      "60 C": 0.38
+     }
+    },
+    "laptop + palms, front foot": {
+     "load_N": 25.5,
+     "deflection_mm": 2.24,
+     "stress_MPa": 58.9,
+     "stress_across_layers_MPa": 31.8,
+     "safety_factor": {
+      "25 C": 0.66,
+      "40 C": 0.54,
+      "50 C": 0.45,
+      "55 C": 0.31,
+      "60 C": 0.17
+     }
+    },
+    "200 N lean through 2 front feet": {
+     "load_N": 105.5,
+     "deflection_mm": 9.28,
+     "stress_MPa": 243.6,
+     "stress_across_layers_MPa": 131.5,
+     "safety_factor": {
+      "25 C": 0.16,
+      "40 C": 0.13,
+      "50 C": 0.11,
+      "55 C": 0.07,
+      "60 C": 0.04
+     }
+    },
+    "200 N hand on bare cover": {
+     "load_N": 200.0,
+     "deflection_mm": 5.8,
+     "stress_MPa": 89.5,
+     "stress_across_layers_MPa": 65.0,
+     "safety_factor": {
+      "25 C": 0.44,
+      "40 C": 0.36,
+      "50 C": 0.3,
+      "55 C": 0.2,
+      "60 C": 0.11
+     }
+    }
+   },
+   "creep_sag_laptop_only_mm": {
+    "now": 0.49,
+    "1 week 20 C": 0.87,
+    "1 year 20 C": 1.11,
+    "1 year 50 C (rough, at least)": 1.62
+   }
+  },
+  "fan_cover_right": {
+   "worst_foot_position_xy": [
+    56,
+    190
+   ],
+   "layer_axis": "x",
+   "across_layer_share_of_peak_stress": 0.58,
+   "cases": {
+    "laptop, 4 feet": {
+     "load_N": 5.5,
+     "deflection_mm": 0.52,
+     "stress_MPa": 12.7,
+     "stress_across_layers_MPa": 8.8,
+     "safety_factor": {
+      "25 C": 3.06,
+      "40 C": 2.5,
+      "50 C": 2.1,
+      "55 C": 1.43,
+      "60 C": 0.77
+     }
+    },
+    "laptop rocking on 2 feet": {
+     "load_N": 11.0,
+     "deflection_mm": 1.05,
+     "stress_MPa": 25.5,
+     "stress_across_layers_MPa": 17.6,
+     "safety_factor": {
+      "25 C": 1.53,
+      "40 C": 1.25,
+      "50 C": 1.05,
+      "55 C": 0.72,
+      "60 C": 0.38
+     }
+    },
+    "laptop + palms, front foot": {
+     "load_N": 25.5,
+     "deflection_mm": 2.43,
+     "stress_MPa": 58.9,
+     "stress_across_layers_MPa": 40.7,
+     "safety_factor": {
+      "25 C": 0.66,
+      "40 C": 0.54,
+      "50 C": 0.45,
+      "55 C": 0.31,
+      "60 C": 0.17
+     }
+    },
+    "200 N lean through 2 front feet": {
+     "load_N": 105.5,
+     "deflection_mm": 10.03,
+     "stress_MPa": 243.6,
+     "stress_across_layers_MPa": 168.4,
+     "safety_factor": {
+      "25 C": 0.16,
+      "40 C": 0.13,
+      "50 C": 0.11,
+      "55 C": 0.07,
+      "60 C": 0.04
+     }
+    },
+    "200 N hand on bare cover": {
+     "load_N": 200.0,
+     "deflection_mm": 6.71,
+     "stress_MPa": 88.0,
+     "stress_across_layers_MPa": 69.7,
+     "safety_factor": {
+      "25 C": 0.44,
+      "40 C": 0.36,
+      "50 C": 0.3,
+      "55 C": 0.21,
+      "60 C": 0.11
+     }
+    }
+   },
+   "creep_sag_laptop_only_mm": {
+    "now": 0.52,
+    "1 week 20 C": 0.94,
+    "1 year 20 C": 1.2,
+    "1 year 50 C (rough, at least)": 1.75
+   }
+  }
+ },
+ "laptop_on_rims": {
+  "load_N": 11.0,
+  "deflection_mm": 0.0,
+  "stress_MPa": 0.0,
+  "stress_across_layers_MPa": 0.0,
+  "safety_factor": {
+   "25 C": 7705.38,
+   "40 C": 6290.9,
+   "50 C": 5289.2,
+   "55 C": 3607.77,
+   "60 C": 1926.35
+  }
+ },
+ "duct_roof_200N": [
+  {
+   "load_N": 200.0,
+   "deflection_mm": 0.28,
+   "stress_MPa": 14.2,
+   "stress_across_layers_MPa": 13.0,
+   "safety_factor": {
+    "25 C": 2.68,
+    "40 C": 2.19,
+    "50 C": 1.84,
+    "55 C": 1.26,
+    "60 C": 0.67
+   },
+   "at": [
+    -83,
+    86
+   ]
+  },
+  {
+   "load_N": 200.0,
+   "deflection_mm": 0.03,
+   "stress_MPa": 2.2,
+   "stress_across_layers_MPa": 1.2,
+   "safety_factor": {
+    "25 C": 17.44,
+    "40 C": 14.24,
+    "50 C": 11.97,
+    "55 C": 8.16,
+    "60 C": 4.36
+   },
+   "at": [
+    -60,
+    100
+   ]
+  },
+  {
+   "load_N": 200.0,
+   "deflection_mm": 0.04,
+   "stress_MPa": 3.0,
+   "stress_across_layers_MPa": 1.6,
+   "safety_factor": {
+    "25 C": 13.16,
+    "40 C": 10.74,
+    "50 C": 9.03,
+    "55 C": 6.16,
+    "60 C": 3.29
+   },
+   "at": [
+    -125,
+    100
+   ]
+  },
+  {
+   "load_N": 200.0,
+   "deflection_mm": 0.02,
+   "stress_MPa": 1.9,
+   "stress_across_layers_MPa": 1.0,
+   "safety_factor": {
+    "25 C": 20.16,
+    "40 C": 16.46,
+    "50 C": 13.84,
+    "55 C": 9.44,
+    "60 C": 5.04
+   },
+   "at": [
+    -83,
+    140
+   ]
+  }
+ ],
+ "joint": {
+  "corner feet: laptop": {
+   "moment_at_joint_Nmm": 992,
+   "stress_typical_peak_MPa": 2.2,
+   "stress_at_bolt_edge_MPa": 3.6,
+   "safety_factor_typical": 17.5,
+   "safety_factor_at_bolt_edge": 10.7,
+   "opening_angle_deg": 0.48,
+   "sag_at_joint_mm": 0.66
+  },
+  "corner feet: laptop + palms": {
+   "moment_at_joint_Nmm": 1688,
+   "stress_typical_peak_MPa": 3.8,
+   "stress_at_bolt_edge_MPa": 6.2,
+   "safety_factor_typical": 10.3,
+   "safety_factor_at_bolt_edge": 6.3,
+   "opening_angle_deg": 0.81,
+   "sag_at_joint_mm": 1.12
+  },
+  "corner feet: 200 N lean mid-deck": {
+   "moment_at_joint_Nmm": 15655,
+   "stress_typical_peak_MPa": 35.1,
+   "stress_at_bolt_edge_MPa": 57.5,
+   "safety_factor_typical": 1.1,
+   "safety_factor_at_bolt_edge": 0.7,
+   "opening_angle_deg": 7.5,
+   "sag_at_joint_mm": 10.41
+  },
+  "lifted by rear edge, empty": {
+   "moment_at_joint_Nmm": 187,
+   "stress_typical_peak_MPa": 0.8,
+   "stress_at_bolt_edge_MPa": 1.9,
+   "safety_factor_typical": 47.7,
+   "safety_factor_at_bolt_edge": 20.3,
+   "opening_angle_deg": 0.11,
+   "front_edge_droop_mm": 0.24
+  },
+  "lifted by rear edge with laptop, 2x jolt": {
+   "moment_at_joint_Nmm": 2582,
+   "stress_typical_peak_MPa": 11.3,
+   "stress_at_bolt_edge_MPa": 26.5,
+   "safety_factor_typical": 3.5,
+   "safety_factor_at_bolt_edge": 1.5,
+   "opening_angle_deg": 1.5,
+   "front_edge_droop_mm": 3.35
+  },
+  "lifted by one rear corner with laptop, 2x jolt": {
+   "moment_at_joint_Nmm": 2582,
+   "stress_typical_peak_MPa": 22.5,
+   "stress_at_bolt_edge_MPa": 53.0,
+   "safety_factor_typical": 1.7,
+   "safety_factor_at_bolt_edge": 0.7,
+   "opening_angle_deg": 2.99,
+   "front_edge_droop_mm": 6.71
+  }
+ },
+ "printing_estimate": {
+  "label": "ESTIMATE from thermal contraction, not a measurement",
+  "shrinkage_percent": 0.24,
+  "rear_base_shorter_by_mm_over_225": 0.54,
+  "front_base_shorter_by_mm_over_190": 0.45,
+  "hex_outlet_130mm_shrinks_by_mm": 0.31,
+  "hex_centres_150mm_apart_shift_mm": 0.36,
+  "bolt_row_105mm_pitch_error_mm": 0.25,
+  "corner_lift_mm_if_it_lets_go_of_the_bed": {
+   "section 2.5 mm thick": 1.65,
+   "section 10.0 mm thick": 0.1,
+   "section 22.5 mm thick": 0.02
+  },
+  "bolt_bore_CAD_mm": 3.9,
+  "M4_free_fit_hole_mm": 4.3,
+  "head_recess_CAD_mm": 7.0,
+  "M4_cap_head_mm": 7.0
+ },
+ "hand_calcs": {
+  "vent_slat_10N_push_MPa": 16.3,
+  "vent_slat_safety_factor": 2.1,
+  "laptop_on_foot_pressure_kPa": 34.5
+ },
+ "geometry": {
+  "thinnest_vane_tail_mm_lost": 5.3,
+  "printed_mass_kg": 0.937
+ },
+ "verification": {
+  "plate_hand_calc_mm": 5.019,
+  "plate_fea_mm": 5.087,
+  "refinement_stress_change_percent": 0.0,
+  "refinement_deflection_change_percent": -0.2,
+  "two_solvers_stress_difference_percent": {
+   "front_cover": -2.2,
+   "rear_cover": 2.9,
+   "fan_cover_left": -8.9,
+   "fan_cover_right": -3.1
+  }
+ }
+}
