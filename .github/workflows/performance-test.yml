@@ -1,0 +1,63 @@
+name: Cooler performance test
+
+on:
+  pull_request:
+    paths: ["performance_test/**", ".github/workflows/performance-test.yml"]
+  push:
+    branches: [main]
+    paths: ["performance_test/**", ".github/workflows/performance-test.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: performance_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish -c Release -r win-x64 -o out
+
+      - name: Check the CPU load
+        # The build machine has no graphics card, so the GPU part is expected to report that
+        run: |
+          & out/CoolerTest.exe --check-load | Tee-Object -Variable lines
+          if (-not ($lines -match 'CPU target 100')) { throw 'The CPU load did not run' }
+          exit 0
+
+      - name: Open with the real sensors
+        run: |
+          $app = Start-Process out/CoolerTest.exe '--no-browser --port 5040' -PassThru -RedirectStandardOutput real.log
+          Start-Sleep 15
+          Get-Content real.log
+          $state = Invoke-RestMethod http://localhost:5040/api/state
+          $state | ConvertTo-Json -Depth 5
+          Invoke-WebRequest http://localhost:5040/api/export -OutFile export.zip
+          Expand-Archive export.zip export
+          Get-Content export/sensors.txt
+          if (-not $state.problem) { throw 'Expected a message that the sensor driver is missing' }
+          Stop-Process $app
+
+      - name: Run a whole test with made-up sensors and real CPU load
+        run: |
+          $app = Start-Process out/CoolerTest.exe '--no-browser --port 5050 --simulate --real-load --speed 5' -PassThru
+          Start-Sleep 8
+          $body = '{"test":"quick","setup":"desk","roomTemp":22}'
+          Invoke-RestMethod http://localhost:5050/api/start -Method Post -Headers @{'X-Cooler-Test'='1'} -Body $body
+          Start-Sleep 42
+          $run = (Invoke-RestMethod http://localhost:5050/api/runs).runs[0]
+          $run | ConvertTo-Json -Depth 6
+          if ($run.status -ne 'finished' -or $run.stages.Count -ne 3) { throw 'The test did not finish' }
+          if ($run.stages[1].average.cpu_work_gflops -le 0) { throw 'No CPU work was recorded' }
+          Stop-Process $app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CoolerTest
+          path: performance_test/out/CoolerTest.exe
