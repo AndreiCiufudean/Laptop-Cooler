@@ -12,6 +12,8 @@ Everything else here is simulated, not measured. The ducts, the parts and the pr
 your files. The fan curve, the laptop's own airflow and its foot positions are estimates, so
 trust the weak points more than the exact numbers.
 
+For the measured results and a comparison with other coolers, see [the results page](../docs/results.md).
+
 ## Short version
 
 **The cooler works.** At full load the GPU ran 12 °C cooler than on the desk, and the CPU did 10.5 % more
@@ -22,10 +24,10 @@ use will not break anything. Four weaknesses remain.
 
 | # | Weakness | What the tests show | First fix to try |
 |---|---|---|---|
-| 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only about 1 °C | Try 7.25 V, which should cost about 2 °C |
+| 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only about 1 °C | Use 7.25 V, which you called basically silent and should cost about 2 °C |
 | 2 | Air leaves only along the front edge of each hexagon | 80 % of the air uses 12 % of the opening, and over half the opening flows backwards | A fine grille or turning vanes in the outlet |
 | 3 | The front covers are weak along their open outer edge | They reach their breaking strength at about 200 N, a firm lean with both hands on the laptop | Thicken them to 4 mm or add a support, and change the print direction |
-| 4 | It draws about 14 W at 10 V, and the booster may run hot | A 10 W charger and the laptop's USB-A are too weak. The closed booster bay could pass the 54 °C where PLA softens | Use a supply of 15 W or more, and check the booster's temperature |
+| 4 | It draws about 14 W at 10 V, and the booster may run hot | A 10 W charger and the laptop's USB-A are too weak. The air around the booster could pass the 54 °C where PLA softens, even with its grille | Use a supply of 15 W or more, and check the booster's temperature |
 
 ## 1. Airflow
 
@@ -206,11 +208,12 @@ where the shop's fan data gave 4.7 to 6.1 W. Even the most cautious reading give
   distance and the meter are not known. By the usual fan rule, 12 V would be about 52 dBA, 9 V about 46 and
   7.25 V about 41.
 - **48 dBA will be noticed in a quiet classroom**, so the earlier "likely fine" no longer holds.
-- **Check the booster for heat.** At 10 V it would lose about 1 to 3 W in its closed bay instead of 0.6 to 0.8 W. After
-  hours of use, the air there could reach 56 to 74 °C and the chip itself 90 to 135 °C. PLA softens at about 54 °C.
-  Both are rough, because the booster's efficiency and heat resistance are guesses. Until you have checked it, do
-  not leave the cooler running unattended at 10 V. Keep the booster off the plastic and give the bay more openings.
-- At 7.25 V the same estimate gives 45 to 56 °C for the air, which is much safer.
+- **The booster may run hot at 10 V.** It would lose about 1 to 3 W, not 0.6 to 0.8 W. The estimate counts your grille
+  (seven slots, about 3 cm² in the 3D model). After hours of use, the air around the booster could reach 48 to 74 °C:
+  the low end if air moves easily through the grille, the high end if it barely moves. PLA softens at about 54 °C.
+- **This is still a guess**, because the booster's efficiency is not known. No part of the cooler felt hot from outside
+  after the tests, but the booster inside was not checked. Look at it before you run long sessions unattended at 10 V.
+- At 7.25 V the same estimate gives 40 to 56 °C. The stronger booster or the two boosters you plan would also help.
 
 ## 3. Stress
 
@@ -275,8 +278,8 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 | Leave a gap around the rims so the laptop can draw extra air | **Withdrawn.** The sealed cooler worked well |
 | 12 V gives the most gain | True, but only about 1 °C over 10 V |
 | A 10 W charger is enough at every voltage | **Wrong.** Only up to about 7.25 V |
-| The booster bay stays at 44 to 47 °C | **Doubtful at 10 V.** It could reach 56 to 74 °C |
-| 9 V is likely quiet enough for a classroom | **Doubtful.** 48 dBA measured at about 10 V |
+| The booster bay stays at 44 to 47 °C | **Doubtful at 10 V.** It could reach 48 to 74 °C |
+| 9 V is likely quiet enough for a classroom | **Not at 10 V**, with about 48 dBA measured. At 7.25 V you called it basically silent |
 | Exhaust from the back could ruin the cooling | **Ruled out** in practice |
 | Airflow pattern in the ducts, printed parts, stress | Unchanged. These tests did not measure them |
 

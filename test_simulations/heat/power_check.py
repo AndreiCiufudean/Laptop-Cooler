@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+import electronics_study
 import measured_fit as fit
 from electronics_study import SPOT_K_PER_W, bay_temperature
 from laptop_model import p
@@ -24,6 +25,9 @@ EXTRA_MINUTES = (1.0, 5.0, 15.0)       # the designer reports about 2 %, later r
 BOOSTER = (0.80, 0.85, 0.95)           # booster efficiency
 POWER_EXPONENT = (1.0, 2.0, 3.0)       # fan power grows with voltage^this, 3 is the fan law
 DRAWS, SEED = 200000, 5
+# The seven slots of the booster grille are counted as drawn. This factor allows for air moving through
+# them, and through the gaps around the switch and connectors, more easily than assumed.
+EASY_AIR = 5.0
 VOLTS = (6.0, 7.25, 9.0, 10.0, 12.0)
 
 
@@ -46,8 +50,12 @@ def main():
         usb = usb_10 * (volts / 10) ** power
         loss = usb * (1 - booster)
         air = np.array([bay_temperature(w, 46.6) for w in np.percentile(loss, [10, 50, 90])])
+        slots = electronics_study.SLOT_AREA
+        electronics_study.SLOT_AREA = slots * EASY_AIR
+        easy = [bay_temperature(w, 46.6) for w in np.percentile(loss, [10, 50, 90])]
+        electronics_study.SLOT_AREA = slots
         out["by_voltage"][f"{volts:g}V"] = dict(
-            usb_W=pct(usb), amps_at_5V=pct(usb / 5), booster_loss_W=pct(loss), bay_air_C=pct(air),
+            usb_W=pct(usb), amps_at_5V=pct(usb / 5), booster_loss_W=pct(loss), bay_air_C=pct(air), bay_air_easy_C=pct(easy),
             chip_C=pct(air + SPOT_K_PER_W * np.percentile(loss, [10, 50, 90])),
             chance_within={f"{w:g}W": round(float(np.mean(usb <= w)), 2) for w in (4.5, 10, 15, 18, 20, 30)})
 

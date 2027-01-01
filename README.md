@@ -33,7 +33,7 @@ its own keyboard usable. Power draw is not a concern.
 | Fans | 4 × [5015 blower, 12 V, 0.1 A](https://sigmanortec.ro/Ventilator-turbina-5015-12V-50x50x15-p136271486), run at 10 V |
 | Power | 5 V USB from a phone charger or power bank, through a 3-position switch and a voltage booster |
 | USB power | About 14 W at 10 V (12 to 17 W, worked out from a power bank's charge). Use a supply of 15 W or more |
-| Noise | About 48 dBA at 10 V in a 35 dBA room (measured, distance not noted) |
+| Noise | About 48 dBA at 10 V in a 35 dBA room (measured, distance not noted). Basically silent at 7.25 V, by ear |
 | Front compartments | Two open pockets for storage. The left one can hold a power bank |
 
 ## Printing
@@ -65,6 +65,10 @@ Measured at full load on the real laptop, at 10 V with rubber sealing the rims, 
 - GPU 12 °C cooler (74 instead of 86 °C).
 - CPU 4 °C cooler (94.5 instead of 98.3 °C) while doing 10.5 % more work.
 
+**[Full results, and how it compares with cheap and top coolers](docs/results.md)**
+
+![Temperatures and CPU power at full load, desk against cooler](docs/results_full_load.png)
+
 From the airflow, stress and heat simulations:
 
 - The ducts work: 98 % of the fans' open-air flow gets through, and no side exhaust is drawn back in.
@@ -87,7 +91,7 @@ laptop on the desk, lifted, and on the cooler.
 | `3D models/` | STL parts and the Bambu Studio project |
 | `test_simulations/` | Simulation scripts, results and `conclusions.md` |
 | `performance_test/` | Windows program that measures the cooling on the real laptop |
-| `docs/` | Images for this page |
+| `docs/` | [Results and comparison with other coolers](docs/results.md), and images |
 
 To re-run the tests, install OpenFOAM and CalculiX, run `pip install -r test_simulations/requirements.txt`,
 and follow the README in `airflow/`, `stress/` and `heat/`, in that order. The heat test reads the airflow results.
