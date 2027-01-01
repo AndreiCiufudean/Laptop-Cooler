@@ -48,6 +48,7 @@ public sealed class Runner : IDisposable
             try { _gpu = new GpuLoad(anyOpenCl); }
             catch (Exception e) when (e is InvalidOperationException or DllNotFoundException or EntryPointNotFoundException) { GpuLoadProblem = e.Message; }
         }
+        _lastEnded = store.List(null).Max(r => r.Ended); // so the 10 minute reminder survives a restart
         _thread = new Thread(Loop) { IsBackground = true, Priority = ThreadPriority.AboveNormal, Name = "sensors" };
         _thread.Start();
     }
@@ -172,6 +173,7 @@ public sealed class Runner : IDisposable
         var (run, test, csv) = (_run!, _test!, _csv!);
         (_run, _test, _csv, _lastEnded) = (null, null, null, DateTime.Now);
         csv.Dispose();
+        run.Ended = _lastEnded;
         run.Status = status;
         run.StopReason = reason;
         run.Stages = Store.Summarise(test, _rows);

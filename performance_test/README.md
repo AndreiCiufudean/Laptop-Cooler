@@ -57,8 +57,9 @@ The tests are defined in [`src/Tests.cs`](src/Tests.cs).
 The load is heavier and steadier than most games, so temperatures can be higher than in a game.
 Compare setups with each other, not with a game.
 
-Runs are saved in `Documents\Laptop Cooler Tests`, one folder each, with `samples.csv` (every second)
-and `run.json` (averages and notes). **Download all results** makes one zip with everything and a
+Runs are saved in a `Results` folder beside `CoolerTest.exe`, one folder each, with `samples.csv` (every second)
+and `run.json` (averages, notes, start and end time). The first version
+saved in `Documents\Laptop Cooler Tests`. Move those folders into `Results` to see them in the program. **Download all results** makes one zip with everything and a
 `summary.csv`.
 
 ## Safety

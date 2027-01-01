@@ -35,6 +35,7 @@ const css = name => getComputedStyle(document.documentElement).getPropertyValue(
 const fmt = (v, digits = 0) => v == null ? '–' : v.toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: v >= 10000 });
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const minutes = s => s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`;
+const time = iso => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const day = iso => new Date(iso).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 async function api(path, body) {
@@ -248,10 +249,13 @@ function pickTest() {
   $('filter-stage').replaceChildren(...stages.map(s => el('option', { value: s.i, textContent: s.name })));
   if (stages.length) $('filter-stage').value = (stages.find(s => s.kind === 'high') ?? stages[0]).i;
   $('runs').replaceChildren(...(list.length ? list.map(r => {
-    const details = [day(r.started), r.roomTemp == null ? null : `room ${r.roomTemp} °C`, MODES[r.powerMode], r.status === 'finished' ? null : r.status].filter(Boolean).join(' · ');
+    const details = [day(r.started) + (r.ended ? ` to ${time(r.ended)}` : ''), r.roomTemp == null ? null : `room ${r.roomTemp} °C`, MODES[r.powerMode], r.status === 'finished' ? null : r.status].filter(Boolean).join(' · ');
+    const before = runs.filter(o => o.ended && o.id !== r.id && o.started < r.started).map(o => (new Date(r.started) - new Date(o.ended)) / 60000);
+    const gap = before.length ? Math.max(0, Math.min(...before)) : null;
+    const rest = gap == null || gap > 120 ? null : `started ${Math.floor(gap)} min after the previous test`;
     const box = el('input', { type: 'checkbox', checked: picked.has(r.id) });
     box.addEventListener('change', () => { box.checked ? picked.add(r.id) : picked.delete(r.id); compare(); });
-    return el('label', { className: 'run' }, box, el('div', {}, el('b', { textContent: label(r) }), el('small', { textContent: details }), r.notes ? el('small', { textContent: r.notes }) : null));
+    return el('label', { className: 'run' }, box, el('div', {}, el('b', { textContent: label(r) }), el('small', { textContent: details }), rest ? el('small', { textContent: rest }) : null, r.notes ? el('small', { textContent: r.notes }) : null));
   }) : [el('p', { textContent: 'None yet.' })]));
   compare();
 }

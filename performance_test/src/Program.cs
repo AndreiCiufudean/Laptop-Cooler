@@ -14,8 +14,8 @@ if (args.Contains("--check-load")) return LoadCheck.Run(anyOpenCl);
 using var single = new Mutex(true, "LaptopCoolerTest" + (simulate ? "Simulated" + Option("--port") : ""), out bool first);
 if (!first) { Console.WriteLine("The cooler test is already open. Look for it in your browser."); Thread.Sleep(4000); return 1; }
 
-string folder = Option("--folder") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-    simulate ? "Laptop Cooler Tests (simulated)" : "Laptop Cooler Tests");
+// Results stay beside the program, on whichever drive it is
+string folder = Option("--folder") ?? Path.Combine(AppContext.BaseDirectory, simulate ? "Results (simulated)" : "Results");
 var store = new Store(folder);
 AppDomain.CurrentDomain.UnhandledException += (_, e) =>
 {
@@ -23,6 +23,7 @@ AppDomain.CurrentDomain.UnhandledException += (_, e) =>
     Console.WriteLine($"\nThe program had to stop:\n{e.ExceptionObject}\n\nPress Enter to close.");
     if (!Console.IsInputRedirected) Console.ReadLine();
 };
+Directory.CreateDirectory(folder);
 Console.WriteLine("Starting the sensors...");
 using var runner = new Runner(store, simulate, double.TryParse(Option("--speed"), out double speed) ? Math.Clamp(speed, 1, 200) : 1, anyOpenCl,
     args.Contains("--real-load"), Option("--fault"));
