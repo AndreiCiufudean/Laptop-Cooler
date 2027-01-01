@@ -68,12 +68,19 @@ The design was tested with airflow, stress and heat simulations. In short:
 
 Read [the conclusions](test_simulations/conclusions.md) for the numbers, the weak points and what to try next.
 
+## Testing the real cooler
+
+[`performance_test/`](performance_test/) is a Windows program that loads the CPU and GPU with preset
+tests (low load, spikes, high load), records temperatures, clock speeds and power, and compares the
+laptop on the desk, lifted, and on the cooler.
+
 ## Repository
 
 | Folder | Content |
 |---|---|
 | `3D models/` | STL parts and the Bambu Studio project |
 | `test_simulations/` | Simulation scripts, results and `conclusions.md` |
+| `performance_test/` | Windows program that measures the cooling on the real laptop |
 | `docs/` | Images for this page |
 
 To re-run the tests, install OpenFOAM and CalculiX, run `pip install -r test_simulations/requirements.txt`,
