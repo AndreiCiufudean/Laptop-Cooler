@@ -50,6 +50,8 @@ The tests are defined in [`src/Tests.cs`](src/Tests.cs).
 - **Work done** is the best measure of speed. It counts the calculations finished per second, so it
   drops when the laptop slows itself down.
 - At full load the laptop may stay at the same temperature and run faster instead. That is also a win.
+- A note appears when a run is hard to compare: battery power, a warm start, a CPU held at low power, or a
+  graphics card that waited for work.
 - Temperature differences are corrected for the room temperature when both runs have one.
 - **Power** is what the CPU and GPU report. It leaves out the screen, the cooler and charger losses.
 - Laptop fan speed is not shown, because this program does not read Lenovo's fan controller.
@@ -84,7 +86,8 @@ To try the page without the laptop: `dotnet run -- --simulate --speed 60`.
 |---|---|
 | `src/Tests.cs` | The preset tests |
 | `src/Runner.cs` | Steps through a test, records, stops when too hot |
-| `src/Sensors.cs` | Reads the sensors through [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0) |
+| `src/NvidiaSensors.cs` | Reads the graphics card through its driver (NVML) |
+| `src/Sensors.cs` | Reads the CPU through [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0) |
 | `src/CpuLoad.cs`, `src/GpuLoad.cs` | Create the load. The GPU part uses OpenCL, which comes with the NVIDIA driver |
 | `src/Store.cs` | Saves runs and works out the averages |
 | `src/Program.cs` | Starts everything and serves the page on `localhost` only |

@@ -318,6 +318,12 @@ async function compare() {
   const notes = list.flatMap(r => [...r.warnings, r.status !== 'finished' ? r.stopReason ?? 'The run was cut short.' : null].filter(Boolean).map(w => `${label(r)}, ${day(r.started)}: ${w}`));
   if (others.length && list.some(r => r.roomTemp == null)) notes.push('Some runs have no room temperature, so a warmer or colder room is not corrected for.');
   if (new Set(list.map(r => r.powerMode)).size > 1) notes.push('These runs used different power modes, which changes speed and heat.');
+  if (new Set(list.map(r => r.loadVersion)).size > 1) notes.push('Some of these runs were made with an older version of this program, which loaded the graphics card less. Compare only runs from the same version.');
+  const watts = list.map(r => [r, stageOf(r, index)?.average]).filter(([, a]) => a?.cpu_power_w);
+  for (const [r, a] of watts) {
+    const other = watts.find(([, b]) => a.cpu_power_w < 0.75 * b.cpu_power_w && a.cpu_temp_c < b.cpu_temp_c - 5);
+    if (other) notes.push(`${label(r)}: the CPU used much less power (${fmt(a.cpu_power_w)} W) than in "${label(other[0]).toLowerCase()}" (${fmt(other[1].cpu_power_w)} W), so its lower temperature does not come from better cooling.`);
+  }
   notes.forEach(n => box.append(el('p', { className: 'notes', textContent: n })));
   host.append(box);
 

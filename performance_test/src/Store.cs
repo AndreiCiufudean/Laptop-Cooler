@@ -24,6 +24,8 @@ public class RunInfo
     /// <summary>running, finished, stopped (by the user), aborted (by a safety limit or error) or interrupted</summary>
     public string Status { get; set; } = "running";
     public string? StopReason { get; set; }
+    /// <summary>Goes up when the load itself changes, because runs with different loads do not compare.</summary>
+    public int LoadVersion { get; set; } = 1;
     public bool Simulated { get; set; }
     public string Cpu { get; set; } = "";
     public string Gpu { get; set; } = "";
@@ -41,8 +43,10 @@ public class Store(string folder)
         "cpu_temp_c", "gpu_temp_c", "gpu_hotspot_c", "cpu_power_w", "gpu_power_w",
         "cpu_clock_mhz", "cpu_clock_effective_mhz", "gpu_clock_mhz", "gpu_memory_clock_mhz",
         "cpu_load_pct", "gpu_load_pct", "cpu_work_gflops", "gpu_work_gflops", "on_charger",
+        "gpu_waited_ms", "sensor_read_ms", // for checking the program itself
     ];
-    public const int Time = 0, StageCol = 1, UnderLoad = 2, FirstMeasured = 5, CpuTemp = 5, GpuTemp = 6, Charger = 18;
+    const int FirstVersionColumns = 19; // files saved before the last two were added
+    public const int Time = 0, StageCol = 1, UnderLoad = 2, FirstMeasured = 5, CpuTarget = 3, GpuTarget = 4, CpuTemp = 5, GpuTemp = 6, CpuPower = 8, Charger = 18, GpuWaited = 19;
 
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase, NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -88,7 +92,12 @@ public class Store(string folder)
                     // The program or the laptop closed during the run. What was logged is still good.
                     run.Status = "interrupted";
                     var test = Tests.All.FirstOrDefault(t => t.Id == run.TestId);
-                    if (test != null) run.Stages = Summarise(test, Load(run.Id));
+                    if (test != null)
+                    {
+                        var rows = Load(run.Id);
+                        run.Stages = Summarise(test, rows);
+                        run.Warnings.AddRange(Check(test, rows));
+                    }
                     Save(run);
                 }
                 if (run.Ended == null && run.Id != activeId)
@@ -112,8 +121,10 @@ public class Store(string folder)
         while (file.ReadLine() is string line)
         {
             var parts = line.Split(',');
-            if (parts.Length != Columns.Length) continue; // last line cut off by a power loss
-            rows.Add([.. parts.Select(p => double.TryParse(p, NumberStyles.Float, Inv, out double v) ? v : (double?)null)]);
+            if (parts.Length != Columns.Length && parts.Length != FirstVersionColumns) continue; // last line cut off by a power loss
+            var row = new double?[Columns.Length];
+            for (int i = 0; i < parts.Length; i++) row[i] = double.TryParse(parts[i], NumberStyles.Float, Inv, out double v) ? v : null;
+            rows.Add(row);
         }
         return rows;
     }
@@ -149,6 +160,33 @@ public class Store(string folder)
             start = end;
         }
         return results;
+    }
+
+    /// <summary>Things in the recorded rows that make a run hard to compare with others.</summary>
+    public static IEnumerable<string> Check(TestPlan test, List<double?[]> rows)
+    {
+        if (rows.Any(r => r[Charger] == 0)) yield return "The laptop ran on battery for at least part of the test, which limits its speed.";
+
+        // The graphics card cools slowly, so a clear fall while idle means heat left from earlier use
+        var idle = rows.Where(r => r[StageCol] == 0 && r[GpuTemp] != null).Select(r => r[GpuTemp]!.Value).ToList();
+        if (idle.Count >= 20 && idle.Take(10).Average() - idle.TakeLast(10).Average() > 4)
+            yield return "The laptop was still warm from earlier use when the test started.";
+
+        // A CPU that is not hot but uses far less power than elsewhere in the same stage was held back by a power limit
+        for (int i = 0; i < test.Stages.Length; i++)
+        {
+            if (test.Stages[i].BurstOn > 0) continue;
+            var full = rows.Where(r => r[StageCol] == i && r[CpuTarget] >= 100 && r[CpuPower] != null && r[CpuTemp] != null).Skip(3).ToList();
+            if (full.Count < 30) continue;
+            double usual = full.Select(r => r[CpuPower]!.Value).Order().ElementAt(full.Count * 3 / 4);
+            var held = full.Where(r => r[CpuPower] < 0.7 * usual && r[CpuTemp] < 90).ToList();
+            if (held.Count >= 10)
+                yield return $"{test.Stages[i].Name}: the CPU was held at about {held.Average(r => r[CpuPower]!.Value):0} W for {held.Count} seconds although it was not hot, and used about {usual:0} W otherwise. The laptop can do this by itself, and so can a changed power mode or charger. Repeat this run.";
+        }
+
+        var busy = rows.Where(r => r[GpuTarget] >= 100 && r[GpuWaited] != null).ToList();
+        double waited = busy.Count >= 20 ? busy.Average(r => r[GpuWaited]!.Value) / 10 : 0; // ms per second to %
+        if (waited > 5) yield return $"The graphics card waited for work {waited:0} % of the time at full load, so its temperature and power are too low.";
     }
 
     /// <summary>One line per stage of every run, for a spreadsheet or the heat model.</summary>

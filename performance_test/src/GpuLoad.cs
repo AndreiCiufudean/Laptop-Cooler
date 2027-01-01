@@ -31,25 +31,30 @@ public sealed unsafe class GpuLoad : IDisposable
     const uint Items = 1 << 18;
     const double FlopsPerItemLoop = 16 * 8 * 2 * 4;
     const double PieceSeconds = 0.010;
+    // Work waiting in the card's queue at full load. Reading the card's sensors can hold up the driver for
+    // about 0.15 s; with less than that in the queue the card ran dry once per second.
+    const double QueueSeconds = 0.3;
 
     public string DeviceName { get; }
     /// <summary>Set if the card stopped accepting work.</summary>
     public string? Error { get; private set; }
     public double Target { get => Volatile.Read(ref _target); set => Volatile.Write(ref _target, Math.Clamp(value, 0, 1)); }
     public long Flops => Interlocked.Read(ref _flops);
+    /// <summary>How long the card waited for work at full load, since the start.</summary>
+    public double IdleSeconds => Interlocked.Read(ref _idleNanoseconds) / 1e9;
 
     readonly IntPtr _context, _queue, _program, _kernel, _buffer;
     readonly Thread _thread;
     volatile bool _stop;
     double _target;
-    long _flops;
+    long _flops, _idleNanoseconds;
 
     public GpuLoad(bool allowCpuDevice = false)
     {
         IntPtr device = PickDevice(allowCpuDevice, out string name);
         DeviceName = name;
         _context = clCreateContext(null, 1, &device, null, null, out int err); Check(err, "clCreateContext");
-        _queue = clCreateCommandQueue(_context, device, 0, out err); Check(err, "clCreateCommandQueue");
+        _queue = clCreateCommandQueue(_context, device, 2, out err); Check(err, "clCreateCommandQueue");
         byte[] src = Encoding.ASCII.GetBytes(Source);
         fixed (byte* p = src)
         {
@@ -72,7 +77,7 @@ public sealed unsafe class GpuLoad : IDisposable
         Check(clSetKernelArg(_kernel, 3, 4, &m), "clSetKernelArg");
         Check(clSetKernelArg(_kernel, 4, 4, &c), "clSetKernelArg");
 
-        _thread = new Thread(Work) { IsBackground = true, Priority = ThreadPriority.AboveNormal, Name = "gpu load" };
+        _thread = new Thread(Work) { IsBackground = true, Priority = ThreadPriority.Highest, Name = "gpu load" };
         _thread.Start();
     }
 
@@ -81,55 +86,56 @@ public sealed unsafe class GpuLoad : IDisposable
         try
         {
             var clock = Stopwatch.StartNew();
-            var pending = new Queue<(IntPtr ev, uint loops)>();
+            var pending = new Queue<(IntPtr ev, uint loops, bool full)>();
             uint loops = 1;
-            double target = -1, began = 0, busy = 0, lastDone = 0;
+            double target = -1, began = 0, busy = 0;
+            ulong lastEnd = 0; // when the card finished the previous piece, by its own clock
+            bool lastFull = false;
             while (!_stop)
             {
                 double now = clock.Elapsed.TotalSeconds;
                 if (Target != target || now - began > 5) { target = Target; began = now; busy = 0; }
-                if (target <= 0 || busy > target * (now - began))
-                {
-                    while (pending.Count > 0) Finish();
-                    Thread.Sleep(target > 0 ? 2 : 50);
-                    continue;
-                }
-                // At full load keep three pieces queued, so the card never waits for the CPU
-                int depth = target >= 1 ? 3 : 1;
-                while (pending.Count < depth) Send();
-                Finish();
-                busy += clock.Elapsed.TotalSeconds - now;
+                while (pending.Count > 0 && IsDone()) Finish();
+                if (target >= 1)
+                    while (pending.Count < QueueSeconds / PieceSeconds) Send(true);
+                else if (target > 0)
+                    while (pending.Count < 3 && busy + pending.Count * PieceSeconds <= target * (now - began)) Send(false);
+                Thread.Sleep(pending.Count > 0 || target > 0 ? 2 : 50);
             }
-            while (pending.Count > 0) Finish();
+            while (pending.Count > 0) { if (IsDone()) Finish(); else Thread.Sleep(2); }
 
-            void Send()
+            void Send(bool full)
             {
                 uint n = loops; nuint items = Items; IntPtr ev;
                 Check(clSetKernelArg(_kernel, 2, 4, &n), "clSetKernelArg");
-                if (pending.Count == 0) lastDone = clock.Elapsed.TotalSeconds;
                 Check(clEnqueueNDRangeKernel(_queue, _kernel, 1, null, &items, null, 0, null, &ev), "clEnqueueNDRangeKernel");
                 Check(clFlush(_queue), "clFlush");
-                pending.Enqueue((ev, n));
+                pending.Enqueue((ev, n, full));
+            }
+
+            // Asking and sleeping in between; clFinish would keep a whole CPU core busy
+            bool IsDone()
+            {
+                int status;
+                Check(clGetEventInfo(pending.Peek().ev, 0x11D3, 4, &status, null), "clGetEventInfo");
+                Check(Math.Min(status, 0), "GPU work");
+                return status == 0;
             }
 
             void Finish()
             {
-                var (ev, n) = pending.Dequeue();
-                int status;
-                // Sleeping between checks; clFinish would keep a whole CPU core busy
-                while (true)
-                {
-                    Check(clGetEventInfo(ev, 0x11D3, 4, &status, null), "clGetEventInfo");
-                    if (status <= 0) break;
-                    Thread.Sleep(1);
-                }
+                var (ev, n, full) = pending.Dequeue();
+                ulong start = 0, end = 0;
+                bool timed = clGetEventProfilingInfo(ev, 0x1282, 8, &start, null) == 0 && clGetEventProfilingInfo(ev, 0x1283, 8, &end, null) == 0 && end > start;
                 clReleaseEvent(ev);
-                Check(status, "GPU work");
-                double done = clock.Elapsed.TotalSeconds, took = Math.Max(done - lastDone, 1e-4);
-                lastDone = done;
                 Interlocked.Add(ref _flops, (long)(n * FlopsPerItemLoop * Items));
-                // Resize the pieces towards 10 ms. Only trust pieces sent at the current size.
-                if (n == loops) loops = (uint)Math.Clamp(n * Math.Clamp(PieceSeconds / took, 0.5, 2), 1, 1_000_000);
+                double took = timed ? (end - start) / 1e9 : PieceSeconds;
+                busy += took;
+                if (timed && full && lastFull && start > lastEnd) Interlocked.Add(ref _idleNanoseconds, (long)(start - lastEnd));
+                (lastEnd, lastFull) = (end, full && timed);
+                // Set the size of the pieces once, then leave it alone unless the time is clearly off
+                if (n == loops && (took < 0.6 * PieceSeconds || took > 1.5 * PieceSeconds))
+                    loops = (uint)Math.Clamp(n * Math.Clamp(PieceSeconds / took, 0.25, 4), 1, 1_000_000);
             }
         }
         catch (Exception e) { Error = e.Message; }
@@ -201,6 +207,7 @@ public sealed unsafe class GpuLoad : IDisposable
     [DllImport(Cl)] static extern int clSetKernelArg(IntPtr kernel, uint index, nuint size, void* value);
     [DllImport(Cl)] static extern int clEnqueueNDRangeKernel(IntPtr queue, IntPtr kernel, uint dims, nuint* offset, nuint* global, nuint* local, uint n, IntPtr* wait, IntPtr* ev);
     [DllImport(Cl)] static extern int clGetEventInfo(IntPtr ev, uint what, nuint size, void* value, nuint* used);
+    [DllImport(Cl)] static extern int clGetEventProfilingInfo(IntPtr ev, uint what, nuint size, void* value, nuint* used);
     [DllImport(Cl)] static extern int clFlush(IntPtr queue);
     [DllImport(Cl)] static extern int clFinish(IntPtr queue);
     [DllImport(Cl)] static extern int clReleaseEvent(IntPtr ev);
