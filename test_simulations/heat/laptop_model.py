@@ -110,8 +110,10 @@ def side_flow(s, duct_k, fan, mode):
     return q_laptop, blowers, mid, leak
 
 
-def _sink(s, q, phi, preheat):
-    """Per side: heat to air = a*T_sink - b, all as rises above room."""
+def _sink(s, q, phi, preheat, extra=0.0):
+    """Per side: heat to air = a*T_sink - b, all as rises above room.
+
+    extra: W/K carried straight from the heatsink to the blown air, outside the fins."""
     _, _, q_desk, _ = _laptop(s)
     c_desk = p.RHO * p.CP * q_desk
     ua = -np.log(1 - s["fin_effectiveness"]) * c_desk * (q / q_desk) ** s["fin_exponent"]
@@ -119,15 +121,15 @@ def _sink(s, q, phi, preheat):
     eff = 1 - np.exp(-ua / c)
     # inlet = phi*exhaust + preheat ; exhaust = inlet + eff*(sink - inlet)
     denom = 1 - phi * (1 - eff)
-    a = c * eff * (1 - phi * eff / denom)
-    b = c * eff * preheat / denom
+    a = c * eff * (1 - phi * eff / denom) + extra
+    b = c * eff * preheat / denom + extra * preheat
     return a, b, eff, c
 
 
-def solve(s, g_cpu, g_gpu, q, phi, preheat, cpu_w, gpu_w):
+def solve(s, g_cpu, g_gpu, q, phi, preheat, cpu_w, gpu_w, extra=0.0):
     """Steady state. Returns chip temperatures, sink temperatures, air out, imbalance."""
-    a0, b0, eff0, c0 = _sink(s, q[0], phi, preheat[0])
-    a1, b1, eff1, c1 = _sink(s, q[1], phi, preheat[1])
+    a0, b0, eff0, c0 = _sink(s, q[0], phi, preheat[0], extra)
+    a1, b1, eff1, c1 = _sink(s, q[1], phi, preheat[1], extra)
     gx = s["shared_pipe_W_K"]
     zero = np.zeros_like(a0)
     cpu_w, gpu_w = cpu_w + zero, gpu_w + zero
@@ -141,7 +143,7 @@ def solve(s, g_cpu, g_gpu, q, phi, preheat, cpu_w, gpu_w):
     for sink, eff, c, pre in ((t[2], eff0, c0, preheat[0]), (t[3], eff1, c1, preheat[1])):
         inlet = (phi * eff * sink + pre) / (1 - phi * (1 - eff))
         exhaust.append(inlet + eff * (sink - inlet))
-        heat.append(c * (exhaust[-1] - inlet))
+        heat.append(c * (exhaust[-1] - inlet) + extra * (sink - pre))
     imbalance = np.max(np.abs(heat[0] + heat[1] - cpu_w - gpu_w))
     return t[0], t[1], exhaust, imbalance
 
@@ -179,7 +181,8 @@ def calibrate(s):
     return g[0], g[1], ok
 
 
-def predict(s, g_cpu, g_gpu, flow, fan, mode, cpu_w=p.CPU_POWER, gpu_w=p.GPU_TGP):
+def predict(s, g_cpu, g_gpu, flow, fan, mode, cpu_w=p.CPU_POWER, gpu_w=p.GPU_TGP,
+            extra=0.0):
     """Temperatures in C plus flow details for one scenario."""
     # CPU side = left duct is an assumption; the two ducts are nearly alike.
     sides = [side_flow(s, k, fan, mode) for k in (flow["k_left"], flow["k_right"])]
@@ -190,7 +193,7 @@ def predict(s, g_cpu, g_gpu, flow, fan, mode, cpu_w=p.CPU_POWER, gpu_w=p.GPU_TGP
         f = p.FANS[fan]
         watts = 2 * f["volts"] * f["amps"]     # two blowers, all power ends as heat
         preheat = [watts / (p.RHO * p.CP * side[1]) for side in sides]
-    cpu, gpu, exhaust, imbalance = solve(s, g_cpu, g_gpu, q, phi, preheat, cpu_w, gpu_w)
+    cpu, gpu, exhaust, imbalance = solve(s, g_cpu, g_gpu, q, phi, preheat, cpu_w, gpu_w, extra)
     drawn = side_flow(s, 0, None, "desk")[0]
     return dict(cpu_C=cpu + p.T_AMB, gpu_C=gpu + p.T_AMB,
                 exhaust_cpu_C=exhaust[0] + p.T_AMB, exhaust_gpu_C=exhaust[1] + p.T_AMB,

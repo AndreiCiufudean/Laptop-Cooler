@@ -2,24 +2,30 @@
 
 Airflow, stress and heat tests of the cooler as modelled in `3D models/`, in its real setup:
 four [5015 12 V blowers](https://sigmanortec.ro/Ventilator-turbina-5015-12V-50x50x15-p136271486)
-at 9 V, a Lenovo IdeaPad Gaming 3 15ACH6 (type 82K2) with its display along the joint between
+at 9 V (10 V since January 2027), a Lenovo IdeaPad Gaming 3 15ACH6 (type 82K2) with its display along the joint between
 the big and small top panels, and hot exhaust leaving at the laptop's sides.
 
-These are simulations, not measurements. The ducts, the parts and the print settings come from
+**Updated on 2 January 2027** with the first measurements on the real laptop. They showed that the
+cooler works far better than first predicted, so the heat section was corrected.
+
+Everything else here is simulated, not measured. The ducts, the parts and the print settings come from
 your files. The fan curve, the laptop's own airflow and its foot positions are estimates, so
 trust the weak points more than the exact numbers.
 
 ## Short version
 
+**The cooler works.** At full load the GPU ran 12 °C cooler than on the desk, and the CPU did 10.5 % more
+work while running 4 °C cooler.
+
 The basic idea holds: the fans breathe clean air, the ducts barely slow them down, and normal
-use will not break anything. Four weaknesses showed up.
+use will not break anything. Four weaknesses remain.
 
 | # | Weakness | What the tests show | First fix to try |
 |---|---|---|---|
-| 1 | The cooling gain looks small at 9 V | GPU about 1 °C cooler than on the desk (from 4 °C cooler to 1 °C warmer). Simply lifting the laptop gave about 3 °C | Measure it first, then let extra air in around the outlets or try 12 V |
+| 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only 1 to 2 °C | Try 7.25 V, which should cost about 2.5 °C |
 | 2 | Air leaves only along the front edge of each hexagon | 80 % of the air uses 12 % of the opening, and over half the opening flows backwards | A fine grille or turning vanes in the outlet |
 | 3 | The front covers are weak along their open outer edge | They reach their breaking strength at about 200 N, a firm lean with both hands on the laptop | Thicken them to 4 mm or add a support, and change the print direction |
-| 4 | The laptop's USB-A port is at its limit at 9 V | The fans need 4.2 to 5.5 W and USB-A gives 4.5 W | Use a phone charger or power bank |
+| 4 | The laptop's USB-A port is too weak at 10 V | The fans need 4.7 to 6.1 W and USB-A gives 4.5 W | Use a phone charger or power bank |
 
 ## 1. Airflow
 
@@ -98,37 +104,74 @@ slanted jet, but gave no numbers that could be used here.
 A [Lenovo answer](https://www.bestbuy.com/site/questions/lenovo-ideapad-gaming-3-15-laptop-amd-ryzen-5-5600h-nvidia-geforce-gtx-1650-8gb-memory-512gb-ssd-shadow-black/6455137/question/d9de03c1-a48c-3576-ab3f-ca64efb8ca69)
 agrees that the exhaust is on the sides only. [One review](https://laptopmedia.com/review/lenovo-ideapad-gaming-3-15-2021/)
 counts two more vents at the back. If half of the exhaust did leave there, 38 % of the fans' intake
-air would be exhaust and the GPU would run about 14 °C hotter than on the desk. Hold your hand behind
-the hinge under load. If you feel hot air, a 40 mm barrier between the display and the fan grilles
-cut this to 0.3 %.
+air would be exhaust and the first heat model gave a GPU about 14 °C hotter than on the desk. The real GPU
+ran 12 °C cooler, so this is not happening in any serious amount and no barrier is needed.
 
 ## 2. Heat
 
-Files: [heat/](heat/). Method: 24,000 random combinations of the unknown inputs, keeping only those
-that reproduce published temperatures for a sister model (Ryzen 5 5600H, RTX 3050).
+Files: [heat/](heat/). Method: 400,000 random combinations of the unknown inputs, each set to match
+your desk run, keeping only those that also match your cooler run.
 
-### Laptop temperatures while gaming
+### Measured on the real laptop
 
-Change against the laptop flat on the desk. The range covers 80 % of the combinations.
+Full session test of the [test app](../performance_test/), 1 and 2 January 2027. High load on CPU and GPU,
+average of the last 5 of 15 minutes. The cooler ran at 10 V with a rubber band sealing each rim.
 
-| Setup | GPU | CPU |
+| | Flat on the desk | On the cooler | Change |
+|---|---|---|---|
+| GPU temperature | 86.0 °C at 71 W | 74.0 °C at 72 W | **−12.0 °C** |
+| CPU temperature | 98.3 °C at 30 W | 94.5 °C at 38 W | **−3.8 °C** |
+| CPU work done | 824 GFLOPS | 911 GFLOPS | **+10.5 %** |
+| GPU work done | 2418 GFLOPS | 2419 GFLOPS | Same |
+
+- **The CPU was throttling on the desk.** It sat at 98 °C while its power fell from 39 to 30 W. On the
+  cooler it settled at 94.5 °C and kept 38 W. Most of the CPU's gain is speed, not temperature.
+- **The GPU also looks limited on the desk.** It stayed at 86 °C for ten minutes while its power and clock fell.
+
+### Why the first prediction was wrong
+
+Before this test, the model predicted a GPU about 1 °C cooler at 9 V. Given the conditions of the real run,
+it even predicts a GPU 3 °C warmer. To find the cause, each assumption was widened on its own until the
+model matched both runs.
+
+| Assumption | Can it explain the result alone? |
+|---|---|
+| The blown air cools only through the laptop's own fans and fins | **Yes, most easily.** It needs about 1.1 W/°C of extra cooling per side |
+| On the desk, the laptop breathes almost clean room air | Yes, if the air going in is 30 to 47 % hot exhaust instead of 0 to 10 % |
+| The gap above the desk causes 10 to 50 % of the air resistance | Only at 73 to 89 %, and then your fans-off test should have shown most of the gain |
+| The laptop's own fan flow, tested from 1.5 to 11 CFM | **No** |
+| Blower strength, heatsink efficiency, vent fit | Practically no, only at extreme values |
+
+**The most likely mistake is the first one.** The model left out air that cools the inside of the laptop
+directly, such as the heat pipes, the board and the bottom panel. Your Quick checks support this: with
+the cooler's fans off, the GPU had only about a tenth of the gain it had at 7.25 V. So the blowing
+matters, not the lifting. That rests on a 1.4 °C difference in 2-minute runs, so it is a hint, not proof.
+
+### What the corrected model predicts
+
+GPU change from the desk, at the same chip power. The range covers 80 % of the input sets that match your
+tests. The 10 V figure is larger than the measured 12 °C because the real CPU used the extra cooling
+to draw 8 W more.
+
+| Setup | GPU | Status |
 |---|---|---|
-| Lifted, nothing blowing | −2.7 °C (−5.1 to −1.2) | −2.0 °C (−4.0 to −0.9) |
-| Cooler, fans off | 0.0 °C (−3.2 to +4.6) | 0.0 °C (−2.5 to +3.6) |
-| Cooler at 6 V | −0.7 °C (−3.6 to +2.0) | −0.3 °C (−2.6 to +1.7) |
-| **Cooler at 9 V** | **−1.2 °C (−4.1 to +1.1)** | **−0.7 °C (−3.0 to +1.1)** |
-| Cooler at 12 V | −1.7 °C (−4.6 to +0.5) | −1.1 °C (−3.5 to +0.6) |
+| Lifted, nothing blowing | −4.4 °C (−8.3 to −1.6) | Not measured |
+| Cooler, fans off, no rubber | −2.3 °C (−6.3 to +1.0) | 2-minute check only |
+| Cooler at 7.25 V | −13.3 °C (−15.0 to −11.6) | Not measured with rubber |
+| Cooler at 9 V | −14.9 °C (−16.5 to −13.3) | Not measured |
+| **Cooler at 10 V (now)** | **−15.8 °C (−17.4 to −14.2)** | **Fitted to your test** |
+| Cooler at 12 V | −17.3 °C (−19.0 to −15.7) | Not measured |
 
-![Temperature change per setup](heat/results/laptop_temperature_change.png)
+![Measured, first and corrected model](heat/results/measured_fit.png)
 
-**Why lifting can beat blowing.** At 9 V the cooler supplies about 9 CFM, while the laptop's own fans
-are estimated to want about 11 to 13. When the hexagons sit tight against the laptop, its fans must
-suck the missing air through your fans. A lifted laptop has no such limit. This depends on the laptop's
-real airflow, which Lenovo does not publish. If it is lower than estimated, the cooler does better.
-
-**This does not promise an end to throttling.** With CPU and GPU both at full load, the model puts the
-CPU past its limit in every setup, and the cooler changes that by only 1 to 2 °C. The model leaves out
-direct cooling of the laptop's bottom panel, which would help a little.
+- **12 V should add only 1 to 2 °C over 10 V**, on both GPU and CPU. Each of the three explanations above
+  gives a small gain (0.6 to 2.4 °C), so this holds whichever one is right.
+- **Going down to 7.25 V should cost only about 2.5 °C** and make the cooler clearly quieter.
+- **The rubber seal hardly matters in the model**, at most about 1.5 °C warmer. Only a run without
+  rubber can show its real effect.
+- **The corrected model still fails at low load.** It predicts 3 °C cooler for both chips. You measured
+  8.5 °C on the CPU and 6.3 °C on the GPU. Its desk CPU temperature is also far too low there, probably
+  because the laptop's own fans slow down. Use it for heavy load only.
 
 ### The printed parts
 
@@ -139,17 +182,20 @@ direct cooling of the laptop's bottom panel, which would help a little.
 
 ### Power and noise
 
-| Voltage | Power from USB | Laptop USB-A (4.5 W) | 10 W charger or power bank | Noise, 4 fans |
+| Voltage | Power from USB | Laptop USB-A (4.5 W) | 10 W charger or power bank | Predicted noise, 4 fans |
 |---|---|---|---|---|
 | 6 V | 2.8 to 3.7 W | OK | OK | 14 to 26 dBA |
-| **9 V (now)** | **4.2 to 5.5 W** | **At the limit** | OK | **23 to 35 dBA** |
+| 9 V | 4.2 to 5.5 W | At the limit | OK | 23 to 35 dBA |
+| **10 V (now)** | **4.7 to 6.1 W** | **Too much** | OK | **25 to 37 dBA, measured about 48** |
 | 12 V | 5.7 to 7.3 W | Too much | OK | 29 to 41 dBA |
 
-- The low figures use the shop's data, the high ones a similar fan from another maker. Expect the
-  real noise nearer the high end. At 9 V that is likely fine in a classroom, and below the
-  laptop's own fans: a sister model measured [43.5 dBA while gaming](https://www.notebookcheck.net/Lenovo-IdeaPad-Gaming-3i-15-G6-Laptop-Review-Budget-Gaming-Laptop-with-Poor-Display.609585.0.html).
-- This may be why 9 V was the most you could get: a weak port sags when asked for more.
-- The booster loses about 0.6 to 0.8 W in its closed bay. The air there would reach 44 to 47 °C and
+- The low power figures use the shop's data, the high ones a similar fan from another maker.
+- **The noise estimate was too low for where you sit.** It is for 1 m away. You measured about 48 dBA with
+  the laptop idle, against 35 dBA in the room. A shorter distance explains part of the gap, but the
+  distance and the meter are not known. By the usual fan rule, 12 V would be about 52 dBA, 9 V about 46 and
+  7.25 V about 41.
+- **48 dBA will be noticed in a quiet classroom**, so the earlier "likely fine" no longer holds.
+- At 9 V the booster loses about 0.6 to 0.8 W in its closed bay, and slightly more at 10 V. The air there would reach 44 to 47 °C and
   the chip itself roughly 60 to 68 °C (its heat resistance is a guess), so keep the chip from touching the plastic.
 
 ## 3. Stress
@@ -190,35 +236,50 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 
 ## What to do next, in order
 
-1. **Measure before redesigning.** Run the same game for 15 minutes in each of these setups and note
-   CPU and GPU temperature, clock speed and room temperature:
-   flat on the desk, lifted about 28 mm on books, on the cooler with fans off, and on the cooler at 9 V.
-   This settles the biggest unknown, which is how much the laptop suffers from sitting on the desk.
-2. **If lifting beats the cooler**, leave a gap of a few millimetres around the hexagon rims so the
-   laptop can also draw room air. Then try 12 V from a charger.
+1. **Run a Full session at 7.25 V** with the rubber on. If the GPU stays within about 3 °C of the 10 V run,
+   you get most of the cooling with much less noise.
+2. **Run one at 10 V without rubber and one lifted 3 cm**, if you want to know what the seal and the blowing
+   each contribute. Repeat the desk run at the end to see whether the room changed.
 3. **Strengthen the front covers.** At 4 mm the stress falls to about 40 %, which would raise the
    0.9 safety factor to about 2.3. The compartment has room for the extra thickness underneath. Printing
    them flat, or adding a post or rib near the open edge, also helps.
 4. **Spread the air at the outlets** with a fine grille, a honeycomb or small turning vanes, and make
    the widest passages open more gently. Leave the front ends of the vanes until you know which way
    the fans' air leans.
-5. **For the planned per-channel voltage**, this supports the idea: 12 V on the busy side gives the
-   most gain, and one side at 12 V with the other at 6 V needs about as much power as 9 V on both.
+5. **12 V is not worth it for cooling alone.** Expect 1 to 2 °C for about 4 dBA more noise. With separate
+   voltages per side, 12 V on the CPU side and less on the GPU side makes more sense, because the CPU is
+   the one still running close to its limit.
+
+## What the measurements changed
+
+| Earlier conclusion | Now |
+|---|---|
+| The GPU gets only about 1 °C cooler | **Wrong.** 12 °C measured |
+| The CPU stays past its limit in every setup, and the cooler changes that by 1 to 2 °C | **Wrong.** It settled at 94.5 °C with 8 W more power |
+| Lifting the laptop can beat the cooler | **Very unlikely.** The corrected model gives lifting about 4 °C. Not measured yet |
+| Leave a gap around the rims so the laptop can draw extra air | **Withdrawn.** The sealed cooler worked well |
+| 12 V gives the most gain | True, but only 1 to 2 °C over 10 V |
+| 9 V is likely quiet enough for a classroom | **Doubtful.** 48 dBA measured at about 10 V |
+| Exhaust from the back could ruin the cooling | **Ruled out** in practice |
+| Airflow pattern in the ducts, printed parts, stress | Unchanged. These tests did not measure them |
 
 ## How far to trust this
 
 | Input | Status |
 |---|---|
 | Duct and part shapes, print settings and directions | Measured from your files |
-| Fan model, 9 V, laptop placement, side exhaust | Confirmed by you |
+| Laptop temperatures and power at high load | Measured by you, one run per setup |
+| Room temperature | Not measured. Taken as 18 to 27 °C and the same in both runs |
+| Noise | Measured by you. Fans taken to be at 10 V, distance not known |
+| Fan model, voltage, laptop placement, side exhaust | Confirmed by you |
 | Ribs and tall fins under or on the covers | Treated as snap-off print supports and left out. Not confirmed |
 | How the air leaves each fan | Estimated shape, tested at three angles |
 | Fan airflow and pressure | Estimated from a similar 5015 blower. The shop does not list them |
 | Laptop's own fan flow and vent resistance | Estimated, with wide ranges |
-| Laptop temperatures used for calibration | Published for a sister model, not yours |
+| Extra cooling by the blown air | Fitted to your test, not simulated in detail |
 | Laptop feet, rim gap, room at 25 °C, resting hands at 40 N | Assumed |
 
 Checks that passed: air mass balance within 0.15 % at 9 V (0.7 % with the stand-in grille), three CFD mesh sizes gave the same outlet pattern (two with the realistic inlet), the
-stress model matched a hand calculation within 2 %, and the heat model's energy balance closes.
+stress model matched a hand calculation within 2 %, and the heat model's energy balance closes. The low-load check of the heat model failed, as described above.
 CFD residuals levelled off rather than reaching zero, which is normal for separated flow, so results
 are averaged. Drop impact, fatigue and vibration were not tested.

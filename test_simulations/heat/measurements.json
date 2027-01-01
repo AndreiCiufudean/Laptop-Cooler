@@ -1,0 +1,19 @@
+{
+ "source": "performance_test app on the designer's laptop, 1 and 2 January 2027. Room temperature not measured.",
+ "full_session_high_load": {
+  "note": "Averages over the last 5 of 15 minutes. Load version 2. One run each, 81 minutes apart.",
+  "desk": {"cpu_C": 98.25, "gpu_C": 86.00, "cpu_W": 29.95, "gpu_W": 71.04, "cpu_gflops": 824.2, "gpu_gflops": 2418.5},
+  "cooler": {"volts": 10.0, "sealed": true, "cpu_C": 94.46, "gpu_C": 74.01, "cpu_W": 38.20, "gpu_W": 72.20, "cpu_gflops": 910.8, "gpu_gflops": 2419.0}
+ },
+ "full_session_low_load": {
+  "note": "Averages over minutes 6 to 10. The laptop's fans may run slower here.",
+  "desk": {"cpu_C": 70.34, "gpu_C": 41.20, "cpu_W": 21.00, "gpu_W": 7.12},
+  "cooler": {"volts": 10.0, "sealed": true, "cpu_C": 61.88, "gpu_C": 34.88, "cpu_W": 21.35, "gpu_W": 7.16}
+ },
+ "quick_check_high_load": {
+  "note": "Minute 2 of load, not settled. Load version 1: compare these three only with each other.",
+  "desk": {"gpu_C": 70.32, "gpu_W": 64.23},
+  "fans_off": {"gpu_C": 68.88, "gpu_W": 62.90},
+  "cooler": {"volts": 7.25, "sealed": false, "gpu_C": 65.08, "gpu_W": 62.54}
+ }
+}

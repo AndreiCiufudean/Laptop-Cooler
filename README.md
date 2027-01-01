@@ -30,9 +30,10 @@ its own keyboard usable. Power draw is not a concern.
 |---|---|
 | Laptop | Lenovo IdeaPad Gaming 3 15ACH6 (type 82K2), Ryzen 7 5800H, RTX 3050 Ti |
 | Size | 370 × 355 mm, 25 mm high, 28 mm at the outlet rims |
-| Fans | 4 × [5015 blower, 12 V, 0.1 A](https://sigmanortec.ro/Ventilator-turbina-5015-12V-50x50x15-p136271486), run at 9 V |
+| Fans | 4 × [5015 blower, 12 V, 0.1 A](https://sigmanortec.ro/Ventilator-turbina-5015-12V-50x50x15-p136271486), run at 10 V |
 | Power | 5 V USB from a phone charger, power bank or the laptop, through a 3-position switch and a voltage booster |
-| Estimated USB power | 4.2 to 5.5 W at 9 V |
+| Estimated USB power | 4.7 to 6.1 W at 10 V |
+| Noise | About 48 dBA at 10 V in a 35 dBA room (measured, distance not noted) |
 | Front compartments | Two open pockets for storage. The left one can hold a power bank |
 
 ## Printing
@@ -57,12 +58,17 @@ settings: PLA, 0.2 mm layers, 15 % 3D honeycomb infill, 4 walls on the rear base
 Line up the laptop by hand so its bottom intakes sit over the two hexagons. The display then stands
 roughly along the joint between the big and small top panels, which leaves the fan grilles open.
 
-## Simulation results
+## Results
 
-The design was tested with airflow, stress and heat simulations. In short:
+Measured at full load on the real laptop, at 10 V with rubber sealing the rims, against flat on a desk:
+
+- GPU 12 °C cooler (74 instead of 86 °C).
+- CPU 4 °C cooler (94.5 instead of 98.3 °C) while doing 10.5 % more work.
+
+From the airflow, stress and heat simulations:
 
 - The ducts work: 98 % of the fans' open-air flow gets through, and no side exhaust is drawn back in.
-- The predicted gain at 9 V is small, about 1 °C, and uncertain. It needs a real measurement.
+- 12 V should add only 1 to 2 °C over 10 V.
 - The air leaves mostly along the front edge of each outlet.
 - The front covers are the weakest part. Do not lean on them.
 
