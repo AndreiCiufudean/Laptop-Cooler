@@ -8,10 +8,14 @@ in that file says whether CFD results or the hand-estimated fallback were used.
 | --- | --- |
 | `flow_input.py` | Reads duct loss and exhaust recirculation from `../airflow/results/summary.json` |
 | `laptop_model.py` | Laptop fans, blowers, rim leak and chip temperatures as a network |
+| `measured_fit.py` | Corrects the laptop model with the runs in `measurements.json`. Run it on its own (about 20 s). It writes `results/measured_fit.json` and `.png` |
 | `laptop_study.py` | 24,000 random input sets, sensitivity ranking, warm-up |
 | `body_study.py` | 2D heat conduction in four y-z slices of the real STL parts |
 | `electronics_study.py` | USB power, booster heat in the side bay, fan noise |
 | `verify.py` | Calibration, energy balance, seed and mesh checks |
+
+**The laptop temperatures from `laptop_study.py` are the first prediction, and the measurements proved them
+far too pessimistic.** Use `measured_fit.py` for those. The other tests are not affected.
 
 ## How the laptop model works
 
@@ -30,7 +34,9 @@ in that file says whether CFD results or the hand-estimated fallback were used.
   See `RANGES` in `laptop_model.py`.
 - Temperatures are not capped. A CPU figure above about 100 C means the real laptop
   would slow down instead.
-- Direct cooling of the laptop's bottom panel by the ducts is not included.
+- Direct cooling of the laptop's inside by the blown air is missing from `laptop_study.py`. `measured_fit.py`
+  adds it as one fitted number per side.
+- The corrected model fits high load only. It misses the low-load run, where the laptop's fans may slow down.
 - The laptop underside and the air over the rear deck are swept, not predicted.
 - Booster efficiency, its hot-spot rise and the start-up surge are placeholders.
   The actual module is unknown.
