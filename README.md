@@ -31,8 +31,8 @@ its own keyboard usable. Power draw is not a concern.
 | Laptop | Lenovo IdeaPad Gaming 3 15ACH6 (type 82K2), Ryzen 7 5800H, RTX 3050 Ti |
 | Size | 370 × 355 mm, 25 mm high, 28 mm at the outlet rims |
 | Fans | 4 × [5015 blower, 12 V, 0.1 A](https://sigmanortec.ro/Ventilator-turbina-5015-12V-50x50x15-p136271486), run at 10 V |
-| Power | 5 V USB from a phone charger, power bank or the laptop, through a 3-position switch and a voltage booster |
-| Estimated USB power | 4.7 to 6.1 W at 10 V |
+| Power | 5 V USB from a phone charger or power bank, through a 3-position switch and a voltage booster |
+| USB power | About 14 W at 10 V (12 to 17 W, worked out from a power bank's charge). Use a supply of 15 W or more |
 | Noise | About 48 dBA at 10 V in a 35 dBA room (measured, distance not noted) |
 | Front compartments | Two open pockets for storage. The left one can hold a power bank |
 
@@ -68,7 +68,7 @@ Measured at full load on the real laptop, at 10 V with rubber sealing the rims, 
 From the airflow, stress and heat simulations:
 
 - The ducts work: 98 % of the fans' open-air flow gets through, and no side exhaust is drawn back in.
-- 12 V should add only 1 to 2 °C over 10 V.
+- 12 V should add only about 1 °C over 10 V.
 - The air leaves mostly along the front edge of each outlet.
 - The front covers are the weakest part. Do not lean on them.
 

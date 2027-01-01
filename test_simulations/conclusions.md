@@ -22,10 +22,10 @@ use will not break anything. Four weaknesses remain.
 
 | # | Weakness | What the tests show | First fix to try |
 |---|---|---|---|
-| 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only 1 to 2 °C | Try 7.25 V, which should cost about 2.5 °C |
+| 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only about 1 °C | Try 7.25 V, which should cost about 2 °C |
 | 2 | Air leaves only along the front edge of each hexagon | 80 % of the air uses 12 % of the opening, and over half the opening flows backwards | A fine grille or turning vanes in the outlet |
 | 3 | The front covers are weak along their open outer edge | They reach their breaking strength at about 200 N, a firm lean with both hands on the laptop | Thicken them to 4 mm or add a support, and change the print direction |
-| 4 | The laptop's USB-A port is too weak at 10 V | The fans need 4.7 to 6.1 W and USB-A gives 4.5 W | Use a phone charger or power bank |
+| 4 | It draws about 14 W at 10 V, and the booster may run hot | A 10 W charger and the laptop's USB-A are too weak. The closed booster bay could pass the 54 °C where PLA softens | Use a supply of 15 W or more, and check the booster's temperature |
 
 ## 1. Airflow
 
@@ -164,9 +164,10 @@ to draw 8 W more.
 
 ![Measured, first and corrected model](heat/results/measured_fit.png)
 
-- **12 V should add only 1 to 2 °C over 10 V**, on both GPU and CPU. Each of the three explanations above
-  gives a small gain (0.6 to 2.4 °C), so this holds whichever one is right.
-- **Going down to 7.25 V should cost only about 2.5 °C** and make the cooler clearly quieter.
+- **12 V should add only about 1 °C over 10 V** (0 to 1.6 °C), on both GPU and CPU. This is less than the table shows.
+  The table was made before the power bank check, and fans that draw more power also warm their own air more,
+  by about 2 °C at 10 V. Each of the three explanations above gives a small gain too.
+- **Going down to 7.25 V should cost only about 2 °C** (0.7 to 2.9 °C) and make the cooler clearly quieter.
 - **The rubber seal hardly matters in the model**, at most about 1.5 °C warmer. Only a run without
   rubber can show its real effect.
 - **The corrected model still fails at low load.** It predicts 3 °C cooler for both chips. You measured
@@ -182,21 +183,34 @@ to draw 8 W more.
 
 ### Power and noise
 
-| Voltage | Power from USB | Laptop USB-A (4.5 W) | 10 W charger or power bank | Predicted noise, 4 fans |
-|---|---|---|---|---|
-| 6 V | 2.8 to 3.7 W | OK | OK | 14 to 26 dBA |
-| 9 V | 4.2 to 5.5 W | At the limit | OK | 23 to 35 dBA |
-| **10 V (now)** | **4.7 to 6.1 W** | **Too much** | OK | **25 to 37 dBA, measured about 48** |
-| 12 V | 5.7 to 7.3 W | Too much | OK | 29 to 41 dBA |
+Your power bank shows that the fans and booster draw **far more than first estimated**. It fell from 50 % to
+9 or 10 % over about 45 minutes of tests. That means about **14 W from USB at 10 V**, most likely 12 to 17 W,
+where the shop's fan data gave 4.7 to 6.1 W. Even the most cautious reading gives 8 W.
 
-- The low power figures use the shop's data, the high ones a similar fan from another maker.
+| Voltage | Power from USB | Laptop USB-A (4.5 W) | 10 W charger | USB-C 5 V, 3 A (15 W) | Predicted noise, 4 fans |
+|---|---|---|---|---|---|
+| 6 V | 4 to 7 W | At the limit or too much | OK | OK | 14 to 26 dBA |
+| 7.25 V | 6 to 9 W | Too much | Just OK | OK | 18 to 30 dBA |
+| 9 V | 10 to 14 W | Too much | **Too weak** | OK | 23 to 35 dBA |
+| **10 V (now)** | **12 to 17 W** | **Too much** | **Too weak** | **At the limit** | **25 to 37 dBA, measured about 48** |
+| 12 V | 17 to 25 W | Too much | Too weak | **Too weak** | 29 to 41 dBA |
+
+- **The 10 V row comes from your power bank.** The others are scaled from it, because fan power grows quickly with
+  voltage. A charge gauge is a rough meter, so check it with a USB power meter between the power bank and the cooler.
+- **This may be why 10 V is the most you can get.** 14 W is close to the 15 W that plain 5 V USB-C can give.
+- **12 V needs a different supply**, such as a USB-C PD charger of 30 W or more that feeds the booster at 9 V, or
+  12 V directly with no booster. Check that the booster accepts the higher input first.
+- Each fan would then draw about 0.3 A, three times the listed 0.1 A. The booster may also waste more than assumed.
 - **The noise estimate was too low for where you sit.** It is for 1 m away. You measured about 48 dBA with
   the laptop idle, against 35 dBA in the room. A shorter distance explains part of the gap, but the
   distance and the meter are not known. By the usual fan rule, 12 V would be about 52 dBA, 9 V about 46 and
   7.25 V about 41.
 - **48 dBA will be noticed in a quiet classroom**, so the earlier "likely fine" no longer holds.
-- At 9 V the booster loses about 0.6 to 0.8 W in its closed bay, and slightly more at 10 V. The air there would reach 44 to 47 °C and
-  the chip itself roughly 60 to 68 °C (its heat resistance is a guess), so keep the chip from touching the plastic.
+- **Check the booster for heat.** At 10 V it would lose about 1 to 3 W in its closed bay instead of 0.6 to 0.8 W. After
+  hours of use, the air there could reach 56 to 74 °C and the chip itself 90 to 135 °C. PLA softens at about 54 °C.
+  Both are rough, because the booster's efficiency and heat resistance are guesses. Until you have checked it, do
+  not leave the cooler running unattended at 10 V. Keep the booster off the plastic and give the bay more openings.
+- At 7.25 V the same estimate gives 45 to 56 °C for the air, which is much safer.
 
 ## 3. Stress
 
@@ -246,7 +260,8 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 4. **Spread the air at the outlets** with a fine grille, a honeycomb or small turning vanes, and make
    the widest passages open more gently. Leave the front ends of the vanes until you know which way
    the fans' air leans.
-5. **12 V is not worth it for cooling alone.** Expect 1 to 2 °C for about 4 dBA more noise. With separate
+5. **12 V is not worth it for cooling alone.** Expect about 1 °C for about 4 dBA more noise and up
+   to twice the power. With separate
    voltages per side, 12 V on the CPU side and less on the GPU side makes more sense, because the CPU is
    the one still running close to its limit.
 
@@ -258,7 +273,9 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 | The CPU stays past its limit in every setup, and the cooler changes that by 1 to 2 °C | **Wrong.** It settled at 94.5 °C with 8 W more power |
 | Lifting the laptop can beat the cooler | **Very unlikely.** The corrected model gives lifting about 4 °C. Not measured yet |
 | Leave a gap around the rims so the laptop can draw extra air | **Withdrawn.** The sealed cooler worked well |
-| 12 V gives the most gain | True, but only 1 to 2 °C over 10 V |
+| 12 V gives the most gain | True, but only about 1 °C over 10 V |
+| A 10 W charger is enough at every voltage | **Wrong.** Only up to about 7.25 V |
+| The booster bay stays at 44 to 47 °C | **Doubtful at 10 V.** It could reach 56 to 74 °C |
 | 9 V is likely quiet enough for a classroom | **Doubtful.** 48 dBA measured at about 10 V |
 | Exhaust from the back could ruin the cooling | **Ruled out** in practice |
 | Airflow pattern in the ducts, printed parts, stress | Unchanged. These tests did not measure them |
@@ -270,6 +287,7 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 | Duct and part shapes, print settings and directions | Measured from your files |
 | Laptop temperatures and power at high load | Measured by you, one run per setup |
 | Room temperature | Not measured. Taken as 18 to 27 °C and the same in both runs |
+| Power from USB at 10 V | Worked out from your power bank's charge, good to about a third |
 | Noise | Measured by you. Fans taken to be at 10 V, distance not known |
 | Fan model, voltage, laptop placement, side exhaust | Confirmed by you |
 | Ribs and tall fins under or on the covers | Treated as snap-off print supports and left out. Not confirmed |
