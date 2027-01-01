@@ -106,6 +106,16 @@ public class Store(string folder)
                     var rows = Load(run.Id);
                     run.Ended = run.Started.AddSeconds(rows.Count > 0 ? rows[^1][Time] ?? 0 : 0);
                 }
+                if (run.Status != "running" && run.Warnings.Any(w => w.Contains(WaitedNote)))
+                {
+                    // An earlier version also counted the idle time between two tests as waiting
+                    var test = Tests.All.FirstOrDefault(t => t.Id == run.TestId);
+                    if (test != null && !Check(test, Load(run.Id)).Any(w => w.Contains(WaitedNote)))
+                    {
+                        run.Warnings.RemoveAll(w => w.Contains(WaitedNote));
+                        Save(run);
+                    }
+                }
                 runs.Add(run);
             }
             catch (Exception e) when (e is IOException or JsonException or ArgumentException or FormatException or UnauthorizedAccessException) { } // not a run folder
@@ -162,6 +172,8 @@ public class Store(string folder)
         return results;
     }
 
+    const string WaitedNote = "waited for work";
+
     /// <summary>Things in the recorded rows that make a run hard to compare with others.</summary>
     public static IEnumerable<string> Check(TestPlan test, List<double?[]> rows)
     {
@@ -184,9 +196,9 @@ public class Store(string folder)
                 yield return $"{test.Stages[i].Name}: the CPU was held at about {held.Average(r => r[CpuPower]!.Value):0} W for {held.Count} seconds although it was not hot, and used about {usual:0} W otherwise. The laptop can do this by itself, and so can a changed power mode or charger. Repeat this run.";
         }
 
-        var busy = rows.Where(r => r[GpuTarget] >= 100 && r[GpuWaited] != null).ToList();
+        var busy = rows.Where(r => r[GpuTarget] >= 100 && r[GpuWaited] is >= 0 and <= 1500).ToList();
         double waited = busy.Count >= 20 ? busy.Average(r => r[GpuWaited]!.Value) / 10 : 0; // ms per second to %
-        if (waited > 5) yield return $"The graphics card waited for work {waited:0} % of the time at full load, so its temperature and power are too low.";
+        if (waited > 5) yield return $"The graphics card {WaitedNote} {waited:0} % of the time at full load, so its temperature and power are too low.";
     }
 
     /// <summary>One line per stage of every run, for a spreadsheet or the heat model.</summary>

@@ -86,15 +86,16 @@ public sealed unsafe class GpuLoad : IDisposable
         try
         {
             var clock = Stopwatch.StartNew();
-            var pending = new Queue<(IntPtr ev, uint loops, bool full)>();
+            var pending = new Queue<(IntPtr ev, uint loops, bool follows)>();
             uint loops = 1;
             double target = -1, began = 0, busy = 0;
             ulong lastEnd = 0; // when the card finished the previous piece, by its own clock
-            bool lastFull = false;
+            bool lastTimed = false;
+            bool unbroken = false; // full load since the last piece was sent, so any gap before the next one is a wait
             while (!_stop)
             {
                 double now = clock.Elapsed.TotalSeconds;
-                if (Target != target || now - began > 5) { target = Target; began = now; busy = 0; }
+                if (Target != target || now - began > 5) { unbroken &= Target == target; target = Target; began = now; busy = 0; }
                 while (pending.Count > 0 && IsDone()) Finish();
                 if (target >= 1)
                     while (pending.Count < QueueSeconds / PieceSeconds) Send(true);
@@ -110,7 +111,8 @@ public sealed unsafe class GpuLoad : IDisposable
                 Check(clSetKernelArg(_kernel, 2, 4, &n), "clSetKernelArg");
                 Check(clEnqueueNDRangeKernel(_queue, _kernel, 1, null, &items, null, 0, null, &ev), "clEnqueueNDRangeKernel");
                 Check(clFlush(_queue), "clFlush");
-                pending.Enqueue((ev, n, full));
+                pending.Enqueue((ev, n, full && unbroken));
+                unbroken = full;
             }
 
             // Asking and sleeping in between; clFinish would keep a whole CPU core busy
@@ -124,15 +126,15 @@ public sealed unsafe class GpuLoad : IDisposable
 
             void Finish()
             {
-                var (ev, n, full) = pending.Dequeue();
+                var (ev, n, follows) = pending.Dequeue();
                 ulong start = 0, end = 0;
                 bool timed = clGetEventProfilingInfo(ev, 0x1282, 8, &start, null) == 0 && clGetEventProfilingInfo(ev, 0x1283, 8, &end, null) == 0 && end > start;
                 clReleaseEvent(ev);
                 Interlocked.Add(ref _flops, (long)(n * FlopsPerItemLoop * Items));
                 double took = timed ? (end - start) / 1e9 : PieceSeconds;
                 busy += took;
-                if (timed && full && lastFull && start > lastEnd) Interlocked.Add(ref _idleNanoseconds, (long)(start - lastEnd));
-                (lastEnd, lastFull) = (end, full && timed);
+                if (timed && lastTimed && follows && start > lastEnd) Interlocked.Add(ref _idleNanoseconds, (long)(start - lastEnd));
+                (lastEnd, lastTimed) = (end, timed);
                 // Set the size of the pieces once, then leave it alone unless the time is clearly off
                 if (n == loops && (took < 0.6 * PieceSeconds || took > 1.5 * PieceSeconds))
                     loops = (uint)Math.Clamp(n * Math.Clamp(PieceSeconds / took, 0.25, 4), 1, 1_000_000);
