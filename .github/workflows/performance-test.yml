@@ -42,6 +42,7 @@ jobs:
           Expand-Archive export.zip export
           Get-Content export/sensors.txt
           if (-not $state.problem) { throw 'Expected a message that the sensor driver is missing' }
+          if (-not (Test-Path out/Results)) { throw 'Results are not saved beside the program' }
           Stop-Process $app
 
       - name: Run a whole test with made-up sensors and real CPU load
@@ -54,6 +55,7 @@ jobs:
           $run = (Invoke-RestMethod http://localhost:5050/api/runs).runs[0]
           $run | ConvertTo-Json -Depth 6
           if ($run.status -ne 'finished' -or $run.stages.Count -ne 3) { throw 'The test did not finish' }
+          if (-not $run.ended) { throw 'The end time was not saved' }
           if ($run.stages[1].average.cpu_work_gflops -le 0) { throw 'No CPU work was recorded' }
           Stop-Process $app
 

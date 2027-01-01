@@ -20,6 +20,7 @@ public class RunInfo
     public string PowerMode { get; set; } = "";
     public string Notes { get; set; } = "";
     public DateTime Started { get; set; }
+    public DateTime? Ended { get; set; }
     /// <summary>running, finished, stopped (by the user), aborted (by a safety limit or error) or interrupted</summary>
     public string Status { get; set; } = "running";
     public string? StopReason { get; set; }
@@ -90,6 +91,12 @@ public class Store(string folder)
                     if (test != null) run.Stages = Summarise(test, Load(run.Id));
                     Save(run);
                 }
+                if (run.Ended == null && run.Id != activeId)
+                {
+                    // Interrupted, or saved by the first version: the last reading tells when it ended
+                    var rows = Load(run.Id);
+                    run.Ended = run.Started.AddSeconds(rows.Count > 0 ? rows[^1][Time] ?? 0 : 0);
+                }
                 runs.Add(run);
             }
             catch (Exception e) when (e is IOException or JsonException or ArgumentException or FormatException or UnauthorizedAccessException) { } // not a run folder
@@ -147,14 +154,14 @@ public class Store(string folder)
     /// <summary>One line per stage of every run, for a spreadsheet or the heat model.</summary>
     public string SummaryCsv(string? activeId)
     {
-        var text = new StringBuilder("run,test,setup,room_temp_c,power_mode,status,simulated,stage,measured_from_s,measured_to_s");
+        var text = new StringBuilder("run,started,ended,test,setup,room_temp_c,power_mode,status,simulated,stage,measured_from_s,measured_to_s");
         string[] measured = Columns[FirstMeasured..Charger];
         foreach (string c in measured) text.Append($",{c}_avg,{c}_max");
         text.AppendLine();
         foreach (var run in List(activeId))
             foreach (var s in run.Stages)
             {
-                text.Append(Inv, $"{run.Id},{run.TestId},{run.Setup},{run.RoomTemp},{run.PowerMode},{run.Status},{(run.Simulated ? 1 : 0)},{s.Name},{s.MeasuredFrom},{s.MeasuredTo}");
+                text.Append(Inv, $"{run.Id},{run.Started:yyyy-MM-dd HH:mm:ss},{run.Ended:yyyy-MM-dd HH:mm:ss},{run.TestId},{run.Setup},{run.RoomTemp},{run.PowerMode},{run.Status},{(run.Simulated ? 1 : 0)},{s.Name},{s.MeasuredFrom},{s.MeasuredTo}");
                 foreach (string c in measured)
                     text.Append(Inv, $",{(s.Average.TryGetValue(c, out double a) ? a : null)},{(s.Max.TryGetValue(c, out double m) ? m : null)}");
                 text.AppendLine();
