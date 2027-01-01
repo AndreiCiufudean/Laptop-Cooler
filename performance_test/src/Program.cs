@@ -139,6 +139,7 @@ static class LoadCheck
 {
     public static int Run(bool anyOpenCl)
     {
+        Power.PreciseTimers();
         using (var cpu = new CpuLoad())
             foreach (double target in new[] { 0, 0.15, 0.5, 1 })
                 Measure("CPU", target, t => cpu.Target = t, () => cpu.Flops);
@@ -148,6 +149,7 @@ static class LoadCheck
             Console.WriteLine(gpu.DeviceName);
             foreach (double target in new[] { 0, 0.10, 0.5, 1 })
                 Measure("GPU", target, t => gpu.Target = t, () => gpu.Flops);
+            Console.WriteLine($"GPU waited for work: {gpu.IdleSeconds * 1000:0} ms in total at full load");
             if (gpu.Error != null) { Console.WriteLine(gpu.Error); return 1; }
         }
         catch (Exception e) { Console.WriteLine("GPU load: " + e.Message); return 1; }

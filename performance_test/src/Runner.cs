@@ -31,7 +31,7 @@ public sealed class Runner : IDisposable
     StreamWriter? _csv;
     List<double?[]> _rows = [];
     double _began, _hotSeconds, _lostSeconds, _gpuStallSeconds;
-    (double time, long cpu, long gpu) _work;
+    (double time, long cpu, long gpu, double waited) _work;
     (double cpu, double gpu) _targets;
     DateTime? _lastEnded;
 
@@ -49,6 +49,7 @@ public sealed class Runner : IDisposable
             catch (Exception e) when (e is InvalidOperationException or DllNotFoundException or EntryPointNotFoundException) { GpuLoadProblem = e.Message; }
         }
         _lastEnded = store.List(null).Max(r => r.Ended); // so the 10 minute reminder survives a restart
+        Power.PreciseTimers();
         _thread = new Thread(Loop) { IsBackground = true, Priority = ThreadPriority.AboveNormal, Name = "sensors" };
         _thread.Start();
     }
@@ -72,7 +73,9 @@ public sealed class Runner : IDisposable
     void Tick()
     {
         Reading reading;
+        double readStart = _clock.Elapsed.TotalSeconds;
         lock (_sensors) reading = _sensors.Read(); // may take a moment, so the page is not kept waiting
+        double readMs = (_clock.Elapsed.TotalSeconds - readStart) * 1000;
         lock (_lock)
         {
             _latest = reading;
@@ -81,7 +84,8 @@ public sealed class Runner : IDisposable
             double dt = now - _work.time;
             double cpuWork = _cpu == null ? (reading.CpuClock ?? 0) * 0.12 * _targets.cpu : (cpuFlops - _work.cpu) / dt / 1e9;
             double gpuWork = _simulated && _gpu == null ? (reading.GpuClock ?? 0) * 3 * _targets.gpu : (gpuFlops - _work.gpu) / dt / 1e9;
-            _work = (now, cpuFlops, gpuFlops);
+            double waited = _gpu?.IdleSeconds ?? 0, waitedMs = (waited - _work.waited) / dt * 1000;
+            _work = (now, cpuFlops, gpuFlops, waited);
             if (_run == null || _test == null) return;
 
             Power.StayAwake();
@@ -104,6 +108,7 @@ public sealed class Runner : IDisposable
                 reading.CpuClock, reading.CpuClockEffective, reading.GpuClock, reading.GpuMemoryClock,
                 reading.CpuLoad, reading.GpuLoad, Math.Round(cpuWork, 1), Math.Round(gpuWork, 1),
                 charger == null ? null : charger.Value ? 1 : 0,
+                _gpu == null ? null : Math.Round(waitedMs, 1), Math.Round(readMs, 1),
             ];
             _rows.Add(row);
             _csv!.WriteLine(Store.CsvLine(row));
@@ -151,7 +156,7 @@ public sealed class Runner : IDisposable
             {
                 Id = id, TestId = test.Id, TestName = test.Name, Setup = request.Setup, RoomTemp = request.RoomTemp,
                 PowerMode = request.PowerMode is "quiet" or "balanced" or "performance" ? request.PowerMode : "",
-                Notes = (request.Notes ?? "").Trim(), Started = now, Simulated = _simulated,
+                Notes = (request.Notes ?? "").Trim(), Started = now, Simulated = _simulated, LoadVersion = 2,
                 Cpu = _sensors.CpuName, Gpu = _sensors.GpuName, GpuLoadDevice = _gpu?.DeviceName ?? (_simulated ? "simulated" : ""),
             };
             if (!_simulated && _gpu == null) run.Warnings.Add("The graphics card was not loaded: " + GpuLoadProblem);
@@ -177,11 +182,7 @@ public sealed class Runner : IDisposable
         run.Status = status;
         run.StopReason = reason;
         run.Stages = Store.Summarise(test, _rows);
-        if (_rows.Any(r => r[Store.Charger] == 0)) run.Warnings.Add("The laptop ran on battery for at least part of the test, which limits its speed.");
-        // The graphics card cools slowly, so a clear fall while idle means heat left from earlier use
-        var idle = _rows.Where(r => r[Store.StageCol] == 0 && r[Store.GpuTemp] != null).Select(r => r[Store.GpuTemp]!.Value).ToList();
-        if (idle.Count >= 20 && idle.Take(10).Average() - idle.TakeLast(10).Average() > 4)
-            run.Warnings.Add("The laptop was still warm from earlier use when the test started.");
+        run.Warnings.AddRange(Store.Check(test, _rows));
         _store.Save(run);
         _rows = [];
     }

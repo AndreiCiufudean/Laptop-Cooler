@@ -23,15 +23,17 @@ public interface ISensors : IDisposable
     string Report();
 }
 
-/// <summary>Reads the real sensors through LibreHardwareMonitor.</summary>
+/// <summary>Reads the CPU through LibreHardwareMonitor and the graphics card through its own driver.</summary>
 public sealed class LaptopSensors : ISensors
 {
-    readonly Computer _computer = new() { IsCpuEnabled = true, IsGpuEnabled = true };
+    readonly NvidiaSensors? _nvidia = NvidiaSensors.Open();
+    readonly Computer _computer;
     readonly IHardware? _cpu, _gpu;
     bool _hasCpuTemp;
 
     public LaptopSensors()
     {
+        _computer = new Computer { IsCpuEnabled = true, IsGpuEnabled = _nvidia == null };
         _computer.Open();
         _cpu = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Cpu);
         // The NVIDIA card, not the AMD graphics inside the CPU
@@ -42,7 +44,7 @@ public sealed class LaptopSensors : ISensors
     }
 
     public string CpuName => _cpu?.Name ?? "CPU not found";
-    public string GpuName => _gpu?.Name ?? "NVIDIA card not found";
+    public string GpuName => _nvidia?.Name ?? _gpu?.Name ?? "NVIDIA card not found";
 
     public string? Problem =>
         _hasCpuTemp ? null
@@ -67,6 +69,7 @@ public sealed class LaptopSensors : ISensors
             GpuMemoryClock = Get(_gpu, SensorType.Clock, "GPU Memory"),
             GpuLoad = Get(_gpu, SensorType.Load, "GPU Core"),
         };
+        _nvidia?.Read(r);
         _hasCpuTemp |= r.CpuTemp != null;
         return r;
     }
@@ -91,6 +94,12 @@ public sealed class LaptopSensors : ISensors
         {
             text.AppendLine($"{h.HardwareType}: {h.Name}");
             foreach (var s in h.Sensors) text.AppendLine($"  {s.SensorType,-12} {s.Name,-32} {s.Value}");
+        }
+        if (_nvidia != null)
+        {
+            var r = new Reading();
+            _nvidia.Read(r);
+            text.AppendLine($"NVML: {_nvidia.Name}: {r.GpuTemp} C, {r.GpuPower} W, {r.GpuClock} MHz, memory {r.GpuMemoryClock} MHz, load {r.GpuLoad} %");
         }
         return text.ToString();
     }
@@ -157,6 +166,14 @@ public static class Power
     /// <summary>True on the charger, false on battery, null if unknown.</summary>
     public static bool? OnCharger() =>
         OperatingSystem.IsWindows() && GetSystemPowerStatus(out var s) && s.Ac <= 1 ? s.Ac == 1 : null;
+
+    [DllImport("winmm")] static extern uint timeBeginPeriod(uint ms);
+
+    /// <summary>Makes short pauses accurate to about 1 ms instead of 16, which the load needs.</summary>
+    public static void PreciseTimers()
+    {
+        if (OperatingSystem.IsWindows()) timeBeginPeriod(1);
+    }
 
     /// <summary>Call once per second during a test, so the laptop and screen stay on.</summary>
     public static void StayAwake()
