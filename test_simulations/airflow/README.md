@@ -13,6 +13,9 @@ python3 01_geometry.py                      # cut out the air volumes, measure p
 python3 02_duct_cfd.py $(python3 02_duct_cfd.py --list)     # 5 to 30 min per case on one core
 python3 03_recirculation.py base side_flow_x1.6 side_laptop_back_15mm rear_half rear_half_barrier_40mm
 python3 04_postprocess.py                   # results/*.json and *.png
+python3 05_outlet_options.py geometry       # inserts that spread the air at the outlet
+python3 05_outlet_options.py plate25 honeycomb_tuned      # 20 to 30 min per case, see CASES in the file
+python3 05_outlet_options.py test_part report
 ```
 
 `foam.py` holds the shared OpenFOAM helpers.
@@ -27,6 +30,8 @@ python3 04_postprocess.py                   # results/*.json and *.png
 | `results/duct_flow.png` | speed in the ducts and at the outlets |
 | `results/blower_inlet_flow.png`, `blower_inlet_split.png` | even inlet against a blower-like one |
 | `results/operating_points.png` | duct flow against laptop back-pressure |
+| `results/outlet_options.json`, `outlet_options.png` | vanes, plates and honeycombs in the outlet |
+| `results/outlet_plate_25_percent.stl` | printable test plate in mm, print two, fits both sides |
 | `results/recirculation.png` | exhaust air travelling over the fan grilles |
 
 ## What is assumed

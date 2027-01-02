@@ -25,7 +25,7 @@ use will not break anything. Four weaknesses remain.
 | # | Weakness | What the tests show | First fix to try |
 |---|---|---|---|
 | 1 | It is loud at 10 V | You measured about 48 dBA in a 35 dBA room. 12 V would add about 4 dBA for only about 1 °C | Use 7.25 V, which you called basically silent and should cost about 2 °C |
-| 2 | Air leaves only along the front edge of each hexagon | 80 % of the air uses 12 % of the opening, and over half the opening flows backwards | A fine grille or turning vanes in the outlet |
+| 2 | Air leaves only along the front edge of each hexagon | 80 % of the air uses 12 % of the opening, and over half the opening flows backwards | Hang a plate with 25 % holes in each opening. See [ways to spread the air](#ways-to-spread-the-air-at-the-outlet) |
 | 3 | The front covers are weak along their open outer edge | They reach their breaking strength at about 200 N, a firm lean with both hands on the laptop | Thicken them to 4 mm or add a support, and change the print direction |
 | 4 | It draws about 14 W at 10 V, and the booster may run hot | A 10 W charger and the laptop's USB-A are too weak. The air around the booster could pass the 54 °C where PLA softens, even with its grille | Use a supply of 15 W or more, and check the booster's temperature |
 
@@ -46,8 +46,9 @@ Files: [airflow/](airflow/). Method: 3D CFD (OpenFOAM) of the real duct volumes.
 
 ### Weak points
 
-- **The air overshoots.** It arrives fast and almost flat, hits the front wall of the hexagon and
-  rises there. The rear part of the opening mostly swirls. With a stand-in for the laptop's vent
+- **The air overshoots.** It follows the long, smooth curve of the duct floor, stays attached to it and leaves as a
+  thin sheet at the front edge. The rear part of the opening mostly swirls. The curve is in the simulation
+  exactly as you modelled it, so rounding it more would not fix this. With a stand-in for the laptop's vent
   grille on top, this improves: 80 % of the air then uses 28 % of the opening, at almost no cost
   in fan pressure.
 - **Air separates beside the vanes.** Halfway down, up to 45 % of a passage flows backwards. The
@@ -92,6 +93,49 @@ Innermost means nearest the middle of the cooler.
   change with any lean.
 - **Vanes will not fix the outlet.** The air rushes to the front edge of the hexagon in every run, so
   that needs a change at the outlet itself.
+
+### Ways to spread the air at the outlet
+
+Your duct floor already rises gently and then curves up, and there is no height left for a softer curve.
+So the inserts below sit in the opening instead. Each was simulated in 3D in the left duct at 9 V. The
+strips run from the front edge to the fan side. A perfectly even outlet would read 1.0 in all five, and
+a negative number means air flowing back down.
+
+| Insert | Air in five strips, front to fan side | Opening flowing backwards, with laptop vent | Evenness, with laptop vent | Airflow cost |
+|---|---|---|---|---|
+| None (now) | 5.6, 1.3, −0.2, −0.5, −0.8 | 33 % | 0.43 | |
+| 3 turning vanes | 2.1, 1.8, 1.0, 0.4, −0.2 | not run | not run | none |
+| Plate with 40 % holes | 2.0, 1.4, 1.0, 0.5, 0.1 | 3 % | 0.77 | 1 % |
+| Your lofted honeycomb | 1.7, 1.2, 0.9, 0.8, 0.5 | 1 % | 0.73 | 1 % |
+| Honeycomb with tuned inlets | 1.1, 1.0, 0.8, 1.1, 1.0 | 0 % | 0.79 | 1 % |
+| **Plate with 25 % holes** | 1.4, 1.0, 1.0, 0.9, 0.8 | 1 % | **0.92** | 3 % |
+
+The strips are for an outlet open to still air. Evenness compares 12.5 mm squares over the whole opening, and 1 is perfect.
+
+![Air speed at the outlet with each insert](airflow/results/outlet_options.png)
+
+- **Print the 25 % plate first.** It is the most even overall, because it also evens out left and right.
+  The honeycomb cannot do that: each channel keeps the share of air it receives, so the side fed by the
+  weakest passage stays weak.
+- **The honeycomb idea works**, and the tuned version spreads the air best from front to back. Its
+  channels near the duct's roof are taller at the inlet, because less air arrives there. Four rows fit in the 17 mm duct
+  height, with 0.84 mm walls (two print lines) and about 3.3 mm of clear height per channel.
+- **Widening channels still separate.** They open about three times, so air clings to one wall of each.
+  The extra resistance costs little, because the air is slow there.
+- **The honeycomb takes more work to print.** It uses about 20 cm³ of plastic against 7, should be printed
+  on its side, and needs its ends trimmed to pass through the opening and its loose edge pieces joined.
+- **Noise was not simulated.** The fans' load barely changes, so a clear difference is not expected.
+  Small holes can whistle, so listen for it.
+
+**The test part.** [outlet_plate_25_percent.stl](airflow/results/outlet_plate_25_percent.stl) is a separate
+tray in millimetres. It hangs on the 1 mm ledge inside the rubber groove, and its lip stands 0.6 mm above
+the rim. Print two in PLA with the perforated side down. The same part fits both openings. The
+lip overhangs by about 1 mm, so its underside may need a light trim. The simulated plate had
+no side wall or lip, and the tray's fit has only been checked against the STL.
+
+**Not known:** the effect in °C. The laptop's own fans also have to pull their air through the plate, which
+could cancel some of the gain. The vent is a stand-in, only the left duct was run, and only one fan-air
+lean was used. A 10 V Full session with and without the plates will settle it.
 
 **Other tests were not repeated.** Of these, only the heat test uses the duct flow, and that changed by
 less than 3 %. The heat test already allows for a fan 20 % stronger or weaker.
@@ -260,8 +304,8 @@ Shrinkage is estimated at 0.24 %, or about 0.5 mm over a rear base. That is an e
 3. **Strengthen the front covers.** At 4 mm the stress falls to about 40 %, which would raise the
    0.9 safety factor to about 2.3. The compartment has room for the extra thickness underneath. Printing
    them flat, or adding a post or rib near the open edge, also helps.
-4. **Spread the air at the outlets** with a fine grille, a honeycomb or small turning vanes, and make
-   the widest passages open more gently. Leave the front ends of the vanes until you know which way
+4. **Spread the air at the outlets.** Print the 25 % plate twice, hang one in each opening and repeat the
+   10 V Full session. If temperatures improve, try the tuned honeycomb next. Leave the front ends of the vanes until you know which way
    the fans' air leans.
 5. **12 V is not worth it for cooling alone.** Expect about 1 °C for about 4 dBA more noise and up
    to twice the power. With separate

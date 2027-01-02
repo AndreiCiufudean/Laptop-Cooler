@@ -73,7 +73,7 @@ From the airflow, stress and heat simulations:
 
 - The ducts work: 98 % of the fans' open-air flow gets through, and no side exhaust is drawn back in.
 - 12 V should add only about 1 °C over 10 V.
-- The air leaves mostly along the front edge of each outlet.
+- The air leaves mostly along the front edge of each outlet. A perforated plate in the opening should spread it. Not tested yet.
 - The front covers are the weakest part. Do not lean on them.
 
 Read [the conclusions](test_simulations/conclusions.md) for the numbers, the weak points and what to try next.
