@@ -114,6 +114,7 @@ power bank, cables or a 2.5-inch drive fit in there.
 - **7.25 V looks like the best everyday setting:** about 2 °C warmer than 10 V, 6 to 9 W, and far quieter.
   A Full session at 7.25 V would confirm it.
 - **The air still leaves mostly at the front edge of each outlet**, so there is room to improve.
+  [A plate with 25 % holes](../test_simulations/conclusions.md#ways-to-spread-the-air-at-the-outlet) is the first fix to test.
 - **The front covers are the weakest part.** They could break under a firm lean of about 200 N (20 kg).
 - **The booster may run hot inside at 10 V**, even with its grille. Check it before long unattended use.
 

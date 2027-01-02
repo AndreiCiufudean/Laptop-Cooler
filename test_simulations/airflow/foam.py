@@ -69,8 +69,11 @@ writePrecision 8; runTimeModifiable false;
     put(case, "system/fvSolution", SOLUTION)
 
 
-def make_mesh(variant, cell_mm):
-    """snappyHexMesh of one duct variant; walls are refined once (cell/2)."""
+def make_mesh(variant, cell_mm, fine=()):
+    """snappyHexMesh of one duct variant; walls are refined once (cell/2).
+
+    fine: extra wall patches with thin parts, refined twice (cell/4)."""
+    patches = PATCHES + tuple(fine)
     case = ROOT / f"mesh_{variant}_{cell_mm:g}"
     if (case / "constant/polyMesh/owner").exists() and (case / "done").exists():
         return case
@@ -78,7 +81,7 @@ def make_mesh(variant, cell_mm):
     tri = case / "constant/triSurface"
     tri.mkdir(parents=True)
     lo, hi = np.full(3, 1e9), np.full(3, -1e9)
-    for p in PATCHES:
+    for p in patches:
         m = trimesh.load(GEOM / variant / f"{p}.stl")
         lo, hi = np.minimum(lo, m.bounds[0]), np.maximum(hi, m.bounds[1])
         m.apply_scale(1e-3)
@@ -95,15 +98,15 @@ vertices ( {verts} );
 blocks ( hex (0 1 2 3 4 5 6 7) ({n[0]} {n[1]} {n[2]}) simpleGrading (1 1 1) );
 boundary ( box {{ type patch; faces ((0 3 2 1)(4 5 6 7)(0 1 5 4)(1 2 6 5)(2 3 7 6)(3 0 4 7)); }} );
 """)
-    geo = "\n".join(f'{p}.stl {{ type triSurfaceMesh; name {p}; }}' for p in PATCHES)
+    geo = "\n".join(f'{p}.stl {{ type triSurfaceMesh; name {p}; }}' for p in patches)
     sx = -1 if variant.startswith("left") else 1
     inside = f"({sx * 0.0751234} 0.0553457 0.0162319)"   # odd digits keep it off cell faces
-    surf = "\n".join(f"{p} {{ level (1 1); patchInfo {{ type {'wall' if p == 'walls' else 'patch'}; }} }}"
-                     for p in PATCHES)
+    surf = "\n".join(f"{p} {{ level ({2 if p in fine else 1} {2 if p in fine else 1}); patchInfo {{ type {'wall' if p == 'walls' or p in fine else 'patch'}; }} }}"
+                     for p in patches)
     put(case, "system/surfaceFeatureExtractDict", "\n".join(
         f"{p}.stl {{ extractionMethod extractFromSurface; extractFromSurfaceCoeffs {{ includedAngle 150; }} }}"
-        for p in PATCHES))
-    feats = "\n".join(f'{{ file "{p}.eMesh"; level 1; }}' for p in PATCHES)
+        for p in patches))
+    feats = "\n".join(f'{{ file "{p}.eMesh"; level {2 if p in fine else 1}; }}' for p in patches)
     put(case, "system/snappyHexMeshDict", f"""
 castellatedMesh true; snap true; addLayers false;
 geometry {{ {geo} }}
